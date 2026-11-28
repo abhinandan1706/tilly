@@ -18,7 +18,7 @@ The repo has a `Dockerfile`. Any host that builds one works (Render, Railway, Fl
 **On Render:** Dashboard > New > Blueprint > this repo. `render.yaml` sets it up and asks for the
 Gemini key once. It starts on the free plan: that plan sleeps after 15 minutes without visitors (the
 next visit waits about a minute), has no disk (step 4), and its 512 MB of memory is just enough
-(the app uses ~500 MB). For real customers use a paid plan with a disk.
+(the app uses ~450 MB). For real customers use a paid plan with a disk.
 
 The Amazon mode needs Twitter-derived data that is not in the repo (see `.gitignore`).
 

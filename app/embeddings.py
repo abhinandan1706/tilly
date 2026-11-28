@@ -40,6 +40,9 @@ def lean_session(path: str):
     import onnxruntime as ort
     opts = ort.SessionOptions()
     opts.enable_cpu_mem_arena = False
+    # One worker thread per CPU core by default, and a cloud server reports the whole machine's cores.
+    opts.intra_op_num_threads = 2
+    opts.inter_op_num_threads = 1
     return ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
 
 

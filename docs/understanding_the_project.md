@@ -780,3 +780,11 @@ sleeps when idle and has no disk, so chats are lost on redeploy; a paid plan wit
 texts are read one row at a time.**
 *Basis: measured.* The app used ~900 MB after start, over Render's 512 MB; now ~494 MB. Results are
 unchanged (126 tests pass); only memory reuse changes, which may cost a few milliseconds a reply.
+
+**F10. After F9 Render still ran out of memory at startup, so: the old `/draft` help-doc index loads
+on first use, the AI models use 2 threads, and the server limits glibc's memory pools.**
+*Basis: Render's log ("Out of memory (used over 512Mi)") and measurement.* The store chat never uses
+that index (24k sample tickets, their vectors, the classifier); `/health` no longer loads it either.
+A cloud server reports the whole machine's CPU cores, and each AI thread keeps its own memory.
+On this computer the app now uses ~445 MB, down from ~900 MB. The floor is the code libraries
+(~190 MB, scikit-learn alone ~100 MB, needed by the policy search) plus the two AI models (~270 MB).

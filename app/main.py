@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import html
 import os
+import threading
 import time
 from contextlib import asynccontextmanager
 from typing import Literal, Optional
@@ -37,6 +38,7 @@ from .chat import router as chat_router
 from .dashboard import router as dashboard_router
 from .escalation_model import ESCALATION_PROB, EscalationModel
 from .policies import PolicySearch
+from .embeddings import Embedder
 from .retrieval import ROOT, Retriever
 from .shop_api import router as shop_router
 from .store import Store
@@ -49,8 +51,7 @@ DB_PATH = os.environ.get("DRAFT_DB", str(ROOT / "var" / "drafts.db"))
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Tests pre-set these on app.state; only load from disk when missing.
-    if getattr(app.state, "retriever", None) is None:
-        app.state.retriever = Retriever.from_disk()
+    # The /draft help-doc index (app.state.retriever) loads on first use: see get_retriever.
     if getattr(app.state, "store", None) is None:
         app.state.store = Store(DB_PATH)
     if not hasattr(app.state, "completion"):
@@ -61,10 +62,25 @@ async def lifespan(app: FastAPI):
         app.state.brands = {}  # brand key -> (BrandIndex, EscalationModel) | None, loaded lazily
     # Pebble & Pine policy assistant (app/shop_api.py)
     if getattr(app.state, "policies", None) is None:
-        app.state.policies = PolicySearch.from_disk(app.state.retriever.embedder)
+        r = getattr(app.state, "retriever", None)
+        app.state.policies = PolicySearch.from_disk(r.embedder if r is not None else Embedder())
     if getattr(app.state, "ai", None) is None:
         app.state.ai = build_ai()  # local AI, cloud AI, or both in turn: see app/ai.py
     yield
+
+
+_retriever_lock = threading.Lock()
+
+
+def get_retriever(state) -> Retriever:
+    """The /draft help-doc index, loaded on first use.
+
+    The store chat never needs it, and loading it at startup (24k tickets, their vectors and the
+    classifier) pushed the app over Render's 512 MB (28 Nov 2026)."""
+    with _retriever_lock:
+        if getattr(state, "retriever", None) is None:
+            state.retriever = Retriever.from_disk(state.policies.embedder)
+        return state.retriever
 
 
 app = FastAPI(title="Customer Support AI: /draft", lifespan=lifespan)
@@ -210,7 +226,8 @@ def route_for(ticket: str, d, source: str, upset: bool = False, sensitive: bool 
 
 @app.get("/health")
 def health(request: Request):
-    return {"ok": True, "help_docs": len(request.app.state.retriever.docs),
+    r = getattr(request.app.state, "retriever", None)   # don't load it just for a health check
+    return {"ok": True, "help_docs": len(r.docs) if r is not None else None,
             "confidence_threshold": CONFIDENCE_THRESHOLD,
             "similarity_floor": SIMILARITY_FLOOR,
             "brand_similarity_floor": BRAND_SIMILARITY_FLOOR,
@@ -229,9 +246,10 @@ def draft(req: DraftRequest, request: Request) -> DraftResponse:
     if brand is not None:
         return brand_mode_draft(state, brand, ticket, req.brand, started)
 
-    hits = state.retriever.retrieve(ticket, k=3)
+    retriever = get_retriever(state)
+    hits = retriever.retrieve(ticket, k=3)
     top = hits[0]
-    similarity, closest = state.retriever.nearest_similarity(ticket)
+    similarity, closest = retriever.nearest_similarity(ticket)
     tone = get_tone(state, ticket)
     sensitive = bool(top.doc.get("escalates_to_human"))
     tier, _ = explain_route(ticket, tone.upset, sensitive)
@@ -248,8 +266,8 @@ def draft(req: DraftRequest, request: Request) -> DraftResponse:
     escalated = bool(reasons)
     keep_text = d is not None and d.grounded
     cited = d.cited if d else []
-    citations = [Citation(intent=i, category=state.retriever.docs[i]["category"],
-                          source=state.retriever.docs[i]["source"]) for i in cited]
+    citations = [Citation(intent=i, category=retriever.docs[i]["category"],
+                          source=retriever.docs[i]["source"]) for i in cited]
     latency_ms = (time.perf_counter() - started) * 1000
 
     row = dict(
@@ -302,10 +320,11 @@ def get_brand(state, name: Optional[str]):
     key = name.strip().lstrip("@").lower()
     cache = state.brands
     if key not in cache:
-        if not BrandIndex.available(key) or state.retriever.embedder is None:
+        embedder = get_retriever(state).embedder
+        if not BrandIndex.available(key) or embedder is None:
             cache[key] = None
         else:
-            index = BrandIndex.from_disk(key, state.retriever.embedder)
+            index = BrandIndex.from_disk(key, embedder)
             index.brand = name.strip().lstrip("@")
             cache[key] = (index, EscalationModel.load_or_train(index))
     return cache[key]

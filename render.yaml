@@ -3,7 +3,7 @@ services:
   - type: web
     name: tilly
     runtime: docker
-    # The app needs ~500 MB of memory; free and starter give 512 MB, which is tight.
+    # The app needs ~450 MB of memory; free and starter give 512 MB, which is tight.
     # If Render's log says "out of memory", switch to standard (2 GB).
     plan: free
     healthCheckPath: /health
