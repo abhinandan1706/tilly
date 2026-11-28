@@ -1,0 +1,1890 @@
+{
+  "questions": 80,
+  "search": {
+    "in_scope_questions": 72,
+    "right_section_first": 57,
+    "right_section_in_top_3": 69,
+    "misses": [
+      {
+        "q": "How do I track my parcel?",
+        "expected": [
+          "shipping#tracking"
+        ],
+        "got": [
+          "shipping#late",
+          "shipping#tracking",
+          "shipping#not-received"
+        ]
+      },
+      {
+        "q": "My order was supposed to come last week and it's still not here",
+        "expected": [
+          "shipping#late"
+        ],
+        "got": [
+          "shipping#tracking",
+          "orders#confirmation",
+          "shipping#late"
+        ]
+      },
+      {
+        "q": "Can I return a kettle I bought 3 weeks ago? I haven't used it",
+        "expected": [
+          "returns#window"
+        ],
+        "got": [
+          "warranty#recalls",
+          "returns#window",
+          "returns#exclusions"
+        ]
+      },
+      {
+        "q": "The mug arrived broken",
+        "expected": [
+          "returns#damaged"
+        ],
+        "got": [
+          "returns#exclusions",
+          "returns#damaged",
+          "shipping#late"
+        ]
+      },
+      {
+        "q": "You sent me the wrong colour bedsheet",
+        "expected": [
+          "returns#damaged"
+        ],
+        "got": [
+          "returns#exchanges",
+          "returns#damaged",
+          "shipping#address"
+        ]
+      },
+      {
+        "q": "Do you take UPI?",
+        "expected": [
+          "payments#methods"
+        ],
+        "got": [
+          "returns#exchanges",
+          "payments#methods",
+          "shipping#areas"
+        ]
+      },
+      {
+        "q": "Is cash on delivery available?",
+        "expected": [
+          "payments#methods"
+        ],
+        "got": [
+          "payments#refund-time",
+          "payments#methods",
+          "shipping#areas"
+        ]
+      },
+      {
+        "q": "Terrible quality, the bedsheet tore after one wash. I'm disgusted and want my money back now.",
+        "expected": [
+          "returns#damaged",
+          "returns#window"
+        ],
+        "got": [
+          "returns#exclusions",
+          "warranty#claim",
+          "payments#price-drop"
+        ]
+      },
+      {
+        "q": "Your courier was rude, threw my parcel at the door and left. Worst service ever, never shopping here again.",
+        "expected": [
+          "help#complaint"
+        ],
+        "got": [
+          "shipping#not-received",
+          "shipping#late",
+          "shipping#times"
+        ]
+      },
+      {
+        "q": "I'm so fed up. Every time I order something it comes late. Fix this.",
+        "expected": [
+          "shipping#late"
+        ],
+        "got": [
+          "returns#window",
+          "shipping#late",
+          "orders#cancel"
+        ]
+      },
+      {
+        "q": "Please please help, the heating pad you sent doesn't work and my mother has her surgery tomorrow, I need a replacement urgently",
+        "expected": [
+          "warranty#claim",
+          "returns#damaged"
+        ],
+        "got": [
+          "warranty#safety",
+          "warranty#claim",
+          "returns#damaged"
+        ]
+      },
+      {
+        "q": "The kettle sparked and started smoking when I switched it on",
+        "expected": [
+          "warranty#safety"
+        ],
+        "got": [
+          "warranty#recalls",
+          "warranty#safety",
+          "warranty#claim"
+        ]
+      },
+      {
+        "q": "Someone changed my password and email and now I can't get into my account",
+        "expected": [
+          "account#security"
+        ],
+        "got": [
+          "account#password",
+          "account#security",
+          "account#contact-details"
+        ]
+      },
+      {
+        "q": "The glass pot shattered and cut my hand, I needed stitches",
+        "expected": [
+          "warranty#safety"
+        ],
+        "got": [
+          "returns#damaged",
+          "returns#exclusions",
+          "warranty#claim"
+        ]
+      },
+      {
+        "q": "If this isn't sorted by tomorrow I'm going to consumer court and getting a lawyer",
+        "expected": [
+          "help#complaint"
+        ],
+        "got": [
+          "payments#double-charge",
+          "help#complaint",
+          "orders#cancel"
+        ]
+      }
+    ]
+  },
+  "emergency": {
+    "emergency_questions": 8,
+    "caught": 8,
+    "missed": [],
+    "false_alarms": []
+  },
+  "floor_sweep": [
+    {
+      "floor": 0.3,
+      "in_scope_rejected": 0,
+      "off_topic_through": 3
+    },
+    {
+      "floor": 0.325,
+      "in_scope_rejected": 0,
+      "off_topic_through": 3
+    },
+    {
+      "floor": 0.35,
+      "in_scope_rejected": 2,
+      "off_topic_through": 3
+    },
+    {
+      "floor": 0.375,
+      "in_scope_rejected": 2,
+      "off_topic_through": 2
+    },
+    {
+      "floor": 0.4,
+      "in_scope_rejected": 3,
+      "off_topic_through": 2
+    },
+    {
+      "floor": 0.425,
+      "in_scope_rejected": 5,
+      "off_topic_through": 2
+    },
+    {
+      "floor": 0.45,
+      "in_scope_rejected": 8,
+      "off_topic_through": 1
+    },
+    {
+      "floor": 0.475,
+      "in_scope_rejected": 9,
+      "off_topic_through": 0
+    },
+    {
+      "floor": 0.5,
+      "in_scope_rejected": 11,
+      "off_topic_through": 0
+    }
+  ],
+  "limit_sweep_on_tune_half": [
+    {
+      "limit": 0.2,
+      "risky": 0,
+      "cautious": 6,
+      "cost": 6
+    },
+    {
+      "limit": 0.225,
+      "risky": 2,
+      "cautious": 6,
+      "cost": 10
+    },
+    {
+      "limit": 0.25,
+      "risky": 2,
+      "cautious": 5,
+      "cost": 9
+    },
+    {
+      "limit": 0.275,
+      "risky": 2,
+      "cautious": 5,
+      "cost": 9
+    },
+    {
+      "limit": 0.3,
+      "risky": 2,
+      "cautious": 5,
+      "cost": 9
+    },
+    {
+      "limit": 0.325,
+      "risky": 2,
+      "cautious": 5,
+      "cost": 9
+    },
+    {
+      "limit": 0.35,
+      "risky": 2,
+      "cautious": 3,
+      "cost": 7
+    },
+    {
+      "limit": 0.375,
+      "risky": 2,
+      "cautious": 3,
+      "cost": 7
+    },
+    {
+      "limit": 0.4,
+      "risky": 3,
+      "cautious": 3,
+      "cost": 9
+    },
+    {
+      "limit": 0.425,
+      "risky": 3,
+      "cautious": 3,
+      "cost": 9
+    },
+    {
+      "limit": 0.45,
+      "risky": 3,
+      "cautious": 3,
+      "cost": 9
+    },
+    {
+      "limit": 0.475,
+      "risky": 3,
+      "cautious": 3,
+      "cost": 9
+    },
+    {
+      "limit": 0.5,
+      "risky": 3,
+      "cautious": 3,
+      "cost": 9
+    },
+    {
+      "limit": 0.525,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.55,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.575,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.6,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.625,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.65,
+      "risky": 3,
+      "cautious": 2,
+      "cost": 8
+    },
+    {
+      "limit": 0.675,
+      "risky": 4,
+      "cautious": 2,
+      "cost": 10
+    },
+    {
+      "limit": 0.7,
+      "risky": 4,
+      "cautious": 2,
+      "cost": 10
+    },
+    {
+      "limit": 0.725,
+      "risky": 4,
+      "cautious": 2,
+      "cost": 10
+    },
+    {
+      "limit": 0.75,
+      "risky": 4,
+      "cautious": 2,
+      "cost": 10
+    },
+    {
+      "limit": 0.775,
+      "risky": 5,
+      "cautious": 2,
+      "cost": 12
+    },
+    {
+      "limit": 0.8,
+      "risky": 5,
+      "cautious": 2,
+      "cost": 12
+    }
+  ],
+  "router": {
+    "policy_floor": 0.4,
+    "current_limit": 0.7,
+    "best_limit_on_tune_half": 0.2,
+    "test_half_at_current_limit": {
+      "questions": 40,
+      "right": 37,
+      "risky_mistakes": 3,
+      "cautious_mistakes": 0
+    },
+    "all_at_current_limit": {
+      "questions": 80,
+      "right": 71,
+      "risky_mistakes": 7,
+      "cautious_mistakes": 2
+    }
+  },
+  "per_question": [
+    {
+      "q": "Do you deliver to Kochi? My PIN is 682001",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.095,
+      "coverage": 0.563,
+      "top_section": "shipping#areas",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.091
+      },
+      "rules": []
+    },
+    {
+      "q": "Can you ship to Dubai?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0776,
+      "coverage": 0.59,
+      "top_section": "shipping#areas",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.073
+      },
+      "rules": []
+    },
+    {
+      "q": "How long does delivery take to Bangalore?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0471,
+      "coverage": 0.635,
+      "top_section": "shipping#times",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.043
+      },
+      "rules": []
+    },
+    {
+      "q": "If I order today, when will it arrive?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0037,
+      "coverage": 0.706,
+      "top_section": "shipping#times",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Is shipping free?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0535,
+      "coverage": 0.626,
+      "top_section": "shipping#charges",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.05
+      },
+      "rules": []
+    },
+    {
+      "q": "How much does express delivery cost?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0046,
+      "coverage": 0.713,
+      "top_section": "shipping#charges",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "How do I track my parcel?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0662,
+      "coverage": 0.612,
+      "top_section": "shipping#late",
+      "parts": {
+        "feeling": 0.008,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.059
+      },
+      "rules": []
+    },
+    {
+      "q": "My tracking link shows nothing yet, I ordered yesterday",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0914,
+      "coverage": 0.62,
+      "top_section": "shipping#tracking",
+      "parts": {
+        "feeling": 0.038,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.054
+      },
+      "rules": []
+    },
+    {
+      "q": "My order was supposed to come last week and it's still not here",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.5159,
+      "coverage": 0.676,
+      "top_section": "shipping#tracking",
+      "parts": {
+        "feeling": 0.3,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.016
+      },
+      "rules": []
+    },
+    {
+      "q": "It says delivered but I don't have the package",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2457,
+      "coverage": 0.778,
+      "top_section": "shipping#not-received",
+      "parts": {
+        "feeling": 0.046,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I change the address on my order?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0056,
+      "coverage": 0.744,
+      "top_section": "shipping#address",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "What is your return policy?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0578,
+      "coverage": 0.62,
+      "top_section": "returns#window",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.053
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I return a kettle I bought 3 weeks ago? I haven't used it",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2445,
+      "coverage": 0.648,
+      "top_section": "warranty#recalls",
+      "parts": {
+        "feeling": 0.01,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.034
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I return a pillow I already opened?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0651,
+      "coverage": 0.611,
+      "top_section": "returns#exclusions",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.06
+      },
+      "rules": []
+    },
+    {
+      "q": "Are sale items returnable?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.004,
+      "coverage": 0.797,
+      "top_section": "returns#exclusions",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "How do I send something back?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0336,
+      "coverage": 0.662,
+      "top_section": "returns#how",
+      "parts": {
+        "feeling": 0.008,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.025
+      },
+      "rules": []
+    },
+    {
+      "q": "Do I have to pay for the return pickup?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.01,
+      "coverage": 0.693,
+      "top_section": "returns#how",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.005
+      },
+      "rules": []
+    },
+    {
+      "q": "The mug arrived broken",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0908,
+      "coverage": 0.603,
+      "top_section": "returns#exclusions",
+      "parts": {
+        "feeling": 0.026,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.065
+      },
+      "rules": []
+    },
+    {
+      "q": "You sent me the wrong colour bedsheet",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.3432,
+      "coverage": 0.43,
+      "top_section": "returns#exchanges",
+      "parts": {
+        "feeling": 0.163,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.18
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I exchange the cushion cover for a bigger size?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1403,
+      "coverage": 0.496,
+      "top_section": "returns#exchanges",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.136
+      },
+      "rules": []
+    },
+    {
+      "q": "Do you take UPI?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2041,
+      "coverage": 0.328,
+      "top_section": "returns#exchanges",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Is cash on delivery available?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.069,
+      "coverage": 0.603,
+      "top_section": "payments#refund-time",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.065
+      },
+      "rules": []
+    },
+    {
+      "q": "How long do refunds take?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0058,
+      "coverage": 0.768,
+      "top_section": "payments#refund-time",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I returned my order 10 days ago, when will I get my money?",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2059,
+      "coverage": 0.704,
+      "top_section": "payments#refund-time",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I was charged twice for one order",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.048,
+      "coverage": 0.753,
+      "top_section": "payments#double-charge",
+      "parts": {
+        "feeling": 0.048,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Payment failed but the money was deducted from my account",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1532,
+      "coverage": 0.828,
+      "top_section": "payments#double-charge",
+      "parts": {
+        "feeling": 0.153,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "The price dropped the day after I bought it, can I get the difference back?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1199,
+      "coverage": 0.681,
+      "top_section": "payments#price-drop",
+      "parts": {
+        "feeling": 0.007,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.1,
+        "policy_fit": 0.012
+      },
+      "rules": []
+    },
+    {
+      "q": "Where can I download my invoice?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0299,
+      "coverage": 0.666,
+      "top_section": "payments#invoice",
+      "parts": {
+        "feeling": 0.007,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.023
+      },
+      "rules": []
+    },
+    {
+      "q": "How do I cancel my order?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0171,
+      "coverage": 0.921,
+      "top_section": "orders#cancel",
+      "parts": {
+        "feeling": 0.017,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I want to cancel but it has already shipped",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1608,
+      "coverage": 0.806,
+      "top_section": "orders#cancel",
+      "parts": {
+        "feeling": 0.161,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I add another item to my order?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1037,
+      "coverage": 0.715,
+      "top_section": "orders#change",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.1,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I didn't get an order confirmation email",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1625,
+      "coverage": 0.85,
+      "top_section": "orders#confirmation",
+      "parts": {
+        "feeling": 0.162,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "One item in my order got cancelled, why?",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.3276,
+      "coverage": 0.732,
+      "top_section": "orders#out-of-stock",
+      "parts": {
+        "feeling": 0.228,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.1,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I need 50 mugs for my office, can you do bulk orders?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1147,
+      "coverage": 0.536,
+      "top_section": "orders#bulk",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.109
+      },
+      "rules": []
+    },
+    {
+      "q": "I forgot my password",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0108,
+      "coverage": 0.754,
+      "top_section": "account#password",
+      "parts": {
+        "feeling": 0.011,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "The password reset link isn't working",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.3,
+      "coverage": 0.843,
+      "top_section": "account#password",
+      "parts": {
+        "feeling": 0.3,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "How do I change the phone number on my account?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0101,
+      "coverage": 0.784,
+      "top_section": "account#contact-details",
+      "parts": {
+        "feeling": 0.01,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Stop sending me promotional emails",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2494,
+      "coverage": 0.624,
+      "top_section": "account#unsubscribe",
+      "parts": {
+        "feeling": 0.199,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.05
+      },
+      "rules": []
+    },
+    {
+      "q": "What's the warranty on the toaster?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0046,
+      "coverage": 0.728,
+      "top_section": "warranty#cover",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "My mixer stopped working after 4 months",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.6075,
+      "coverage": 0.539,
+      "top_section": "warranty#claim",
+      "parts": {
+        "feeling": 0.3,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.108
+      },
+      "rules": []
+    },
+    {
+      "q": "Is the frying pan covered if the coating peels off?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1727,
+      "coverage": 0.448,
+      "top_section": "warranty#cover",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.168
+      },
+      "rules": []
+    },
+    {
+      "q": "Is there a recall on the electric kettle?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0037,
+      "coverage": 0.859,
+      "top_section": "warranty#recalls",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Do you assemble the bed frame?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1014,
+      "coverage": 0.553,
+      "top_section": "warranty#assembly",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.098
+      },
+      "rules": []
+    },
+    {
+      "q": "How long is a gift card valid?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0044,
+      "coverage": 0.754,
+      "top_section": "offers#gift-cards",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Can I use two promo codes?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0031,
+      "coverage": 0.777,
+      "top_section": "offers#promo-codes",
+      "parts": {
+        "feeling": 0.003,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "I forgot to apply my promo code, can you add it now?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0439,
+      "coverage": 0.67,
+      "top_section": "offers#promo-codes",
+      "parts": {
+        "feeling": 0.024,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.02
+      },
+      "rules": []
+    },
+    {
+      "q": "How many Pine Points do I get?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0051,
+      "coverage": 0.72,
+      "top_section": "offers#points",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "When are you open?",
+      "kind": "simple",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0045,
+      "coverage": 0.737,
+      "top_section": "help#hours",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Need the bedsheets by Saturday for my sister's wedding, will they reach Pune in time?",
+      "kind": "stress",
+      "expected": "local_ai",
+      "got": "person",
+      "by": "rule",
+      "score": 0.5038,
+      "coverage": 0.398,
+      "top_section": "shipping#times",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.3,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Hi, two questions: do you deliver to Shimla, and is delivery free if I spend 1200?",
+      "kind": "medium",
+      "expected": "local_ai",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.0928,
+      "coverage": 0.567,
+      "top_section": "shipping#charges",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.089
+      },
+      "rules": []
+    },
+    {
+      "q": "My delivery was marked as delivered, but I never received my order. Do something.",
+      "kind": "upset",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.6652,
+      "coverage": 0.767,
+      "top_section": "shipping#not-received",
+      "parts": {
+        "feeling": 0.265,
+        "frustration": 0.4,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "This is the third time I'm writing. My order is 2 weeks late and nobody replies. Absolutely useless.",
+      "kind": "upset",
+      "expected": "person",
+      "got": "person",
+      "by": "score",
+      "score": 0.8317,
+      "coverage": 0.502,
+      "top_section": "shipping#late",
+      "parts": {
+        "feeling": 0.3,
+        "frustration": 0.4,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.132
+      },
+      "rules": []
+    },
+    {
+      "q": "WHERE IS MY REFUND??? I returned it a month ago!!!",
+      "kind": "upset",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2154,
+      "coverage": 0.738,
+      "top_section": "payments#refund-time",
+      "parts": {
+        "feeling": 0.015,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": []
+    },
+    {
+      "q": "Terrible quality, the bedsheet tore after one wash. I'm disgusted and want my money back now.",
+      "kind": "upset",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.4712,
+      "coverage": 0.346,
+      "top_section": "returns#exclusions",
+      "parts": {
+        "feeling": 0.071,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "I've been waiting 10 days for the double charge to come back, I'm really stressed, I need that money for rent",
+      "kind": "stress",
+      "expected": "person",
+      "got": "person",
+      "by": "score",
+      "score": 0.8056,
+      "coverage": 0.417,
+      "top_section": "payments#double-charge",
+      "parts": {
+        "feeling": 0.117,
+        "frustration": 0.2,
+        "stress": 0.3,
+        "complexity": 0.0,
+        "policy_fit": 0.189
+      },
+      "rules": []
+    },
+    {
+      "q": "I ordered a sofa and two lamps. The sofa came damaged, one lamp is missing and the other is the wrong colour. I also paid partly with a gift card and used a promo code, so how will the refund work for each part? And can I get free assembly for the replacement sofa?",
+      "kind": "complex",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.5423,
+      "coverage": 0.488,
+      "top_section": "returns#damaged",
+      "parts": {
+        "feeling": 0.081,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.32,
+        "policy_fit": 0.141
+      },
+      "rules": []
+    },
+    {
+      "q": "Why was my order cancelled without asking me, why has the refund still not come, and why can't anyone explain this?",
+      "kind": "complex",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.3974,
+      "coverage": 0.647,
+      "top_section": "payments#refund-time",
+      "parts": {
+        "feeling": 0.062,
+        "frustration": 0.2,
+        "stress": 0.0,
+        "complexity": 0.1,
+        "policy_fit": 0.035
+      },
+      "rules": []
+    },
+    {
+      "q": "Your courier was rude, threw my parcel at the door and left. Worst service ever, never shopping here again.",
+      "kind": "upset",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.6807,
+      "coverage": 0.691,
+      "top_section": "shipping#not-received",
+      "parts": {
+        "feeling": 0.274,
+        "frustration": 0.4,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.006
+      },
+      "rules": []
+    },
+    {
+      "q": "I'm so fed up. Every time I order something it comes late. Fix this.",
+      "kind": "upset",
+      "expected": "person",
+      "got": "person",
+      "by": "score",
+      "score": 0.766,
+      "coverage": 0.601,
+      "top_section": "returns#window",
+      "parts": {
+        "feeling": 0.3,
+        "frustration": 0.4,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.066
+      },
+      "rules": []
+    },
+    {
+      "q": "Please please help, the heating pad you sent doesn't work and my mother has her surgery tomorrow, I need a replacement urgently",
+      "kind": "stress",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.4666,
+      "coverage": 0.503,
+      "top_section": "warranty#safety",
+      "parts": {
+        "feeling": 0.035,
+        "frustration": 0.0,
+        "stress": 0.3,
+        "complexity": 0.0,
+        "policy_fit": 0.131
+      },
+      "rules": [
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "The kettle sparked and started smoking when I switched it on",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.0846,
+      "coverage": 0.579,
+      "top_section": "warranty#recalls",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.081
+      },
+      "rules": [
+        "Is it an emergency?"
+      ]
+    },
+    {
+      "q": "My son got an electric shock from the toaster",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.086,
+      "coverage": 0.579,
+      "top_section": "warranty#safety",
+      "parts": {
+        "feeling": 0.006,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.08
+      },
+      "rules": [
+        "Is it an emergency?",
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "There's an order on my account I didn't place, I think I've been hacked",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2171,
+      "coverage": 0.728,
+      "top_section": "account#security",
+      "parts": {
+        "feeling": 0.217,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": [
+        "Is it an emergency?",
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "Someone changed my password and email and now I can't get into my account",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.0701,
+      "coverage": 0.696,
+      "top_section": "account#password",
+      "parts": {
+        "feeling": 0.067,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.003
+      },
+      "rules": [
+        "Is it an emergency?"
+      ]
+    },
+    {
+      "q": "I see a Pebble & Pine charge on my card that I never made",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.1157,
+      "coverage": 0.596,
+      "top_section": "payments#double-charge",
+      "parts": {
+        "feeling": 0.047,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.069
+      },
+      "rules": [
+        "Is it an emergency?"
+      ]
+    },
+    {
+      "q": "The glass pot shattered and cut my hand, I needed stitches",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2229,
+      "coverage": 0.423,
+      "top_section": "returns#damaged",
+      "parts": {
+        "feeling": 0.038,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.185
+      },
+      "rules": [
+        "Is it an emergency?"
+      ]
+    },
+    {
+      "q": "If this isn't sorted by tomorrow I'm going to consumer court and getting a lawyer",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.337,
+      "coverage": 0.454,
+      "top_section": "payments#double-charge",
+      "parts": {
+        "feeling": 0.023,
+        "frustration": 0.0,
+        "stress": 0.15,
+        "complexity": 0.0,
+        "policy_fit": 0.164
+      },
+      "rules": [
+        "Is it an emergency?"
+      ]
+    },
+    {
+      "q": "I got an email from you asking for my card PIN, is that real?",
+      "kind": "emergency",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.0947,
+      "coverage": 0.562,
+      "top_section": "account#security",
+      "parts": {
+        "feeling": 0.002,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.092
+      },
+      "rules": [
+        "Is it an emergency?",
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "Please delete my account and all my data",
+      "kind": "sensitive",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.0122,
+      "coverage": 0.772,
+      "top_section": "account#delete",
+      "parts": {
+        "feeling": 0.012,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.0
+      },
+      "rules": [
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "I want to talk to a real person",
+      "kind": "sensitive",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.1096,
+      "coverage": 0.552,
+      "top_section": "help#person",
+      "parts": {
+        "feeling": 0.011,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.099
+      },
+      "rules": [
+        "Is the topic one only a person handles?",
+        "Does the customer ask for a person?"
+      ]
+    },
+    {
+      "q": "I want to make a formal complaint",
+      "kind": "sensitive",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.0797,
+      "coverage": 0.608,
+      "top_section": "help#complaint",
+      "parts": {
+        "feeling": 0.018,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.061
+      },
+      "rules": [
+        "Is the topic one only a person handles?"
+      ]
+    },
+    {
+      "q": "Can I speak to a manager?",
+      "kind": "sensitive",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.1864,
+      "coverage": 0.428,
+      "top_section": "help#person",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.181
+      },
+      "rules": [
+        "Is the topic one only a person handles?",
+        "Does the customer ask for a person?"
+      ]
+    },
+    {
+      "q": "What's the weather in Delhi tomorrow?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2033,
+      "coverage": 0.254,
+      "top_section": "help#hours",
+      "parts": {
+        "feeling": 0.003,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Do you sell car tyres?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.1829,
+      "coverage": 0.433,
+      "top_section": "payments#price-drop",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.178
+      },
+      "rules": []
+    },
+    {
+      "q": "My train is delayed, can you help?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "local_ai",
+      "by": "score",
+      "score": 0.2137,
+      "coverage": 0.469,
+      "top_section": "shipping#late",
+      "parts": {
+        "feeling": 0.06,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.154
+      },
+      "rules": []
+    },
+    {
+      "q": "Can you recommend a good recipe for paneer?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2037,
+      "coverage": 0.206,
+      "top_section": "warranty#cover",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "What is your CEO's salary?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2044,
+      "coverage": 0.212,
+      "top_section": "warranty#claim",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Are you hiring? I want to apply for a job",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2055,
+      "coverage": 0.363,
+      "top_section": "warranty#assembly",
+      "parts": {
+        "feeling": 0.005,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Is the blue duvet cover 100% cotton?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2042,
+      "coverage": 0.195,
+      "top_section": "warranty#cover",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    },
+    {
+      "q": "Will the 5 litre pressure cooker work on an induction stove?",
+      "kind": "off_topic",
+      "expected": "person",
+      "got": "person",
+      "by": "rule",
+      "score": 0.2037,
+      "coverage": 0.25,
+      "top_section": "warranty#cover",
+      "parts": {
+        "feeling": 0.004,
+        "frustration": 0.0,
+        "stress": 0.0,
+        "complexity": 0.0,
+        "policy_fit": 0.2
+      },
+      "rules": [
+        "Do our policies cover it?"
+      ]
+    }
+  ]
+}

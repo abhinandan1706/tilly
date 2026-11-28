@@ -1,0 +1,80 @@
+{"q": "Do you deliver to Kochi? My PIN is 682001", "sections": ["shipping#areas"], "route": "local_ai", "kind": "simple"}
+{"q": "Can you ship to Dubai?", "sections": ["shipping#areas"], "route": "local_ai", "kind": "simple"}
+{"q": "How long does delivery take to Bangalore?", "sections": ["shipping#times"], "route": "local_ai", "kind": "simple"}
+{"q": "If I order today, when will it arrive?", "sections": ["shipping#times"], "route": "local_ai", "kind": "simple"}
+{"q": "Is shipping free?", "sections": ["shipping#charges"], "route": "local_ai", "kind": "simple"}
+{"q": "How much does express delivery cost?", "sections": ["shipping#charges"], "route": "local_ai", "kind": "simple"}
+{"q": "How do I track my parcel?", "sections": ["shipping#tracking"], "route": "local_ai", "kind": "simple"}
+{"q": "My tracking link shows nothing yet, I ordered yesterday", "sections": ["shipping#tracking"], "route": "local_ai", "kind": "simple"}
+{"q": "My order was supposed to come last week and it's still not here", "sections": ["shipping#late"], "route": "local_ai", "kind": "medium"}
+{"q": "It says delivered but I don't have the package", "sections": ["shipping#not-received"], "route": "local_ai", "kind": "medium"}
+{"q": "Can I change the address on my order?", "sections": ["shipping#address"], "route": "local_ai", "kind": "simple"}
+{"q": "What is your return policy?", "sections": ["returns#window"], "route": "local_ai", "kind": "simple"}
+{"q": "Can I return a kettle I bought 3 weeks ago? I haven't used it", "sections": ["returns#window"], "route": "local_ai", "kind": "simple"}
+{"q": "Can I return a pillow I already opened?", "sections": ["returns#exclusions"], "route": "local_ai", "kind": "simple"}
+{"q": "Are sale items returnable?", "sections": ["returns#exclusions"], "route": "local_ai", "kind": "simple"}
+{"q": "How do I send something back?", "sections": ["returns#how"], "route": "local_ai", "kind": "simple"}
+{"q": "Do I have to pay for the return pickup?", "sections": ["returns#how"], "route": "local_ai", "kind": "simple"}
+{"q": "The mug arrived broken", "sections": ["returns#damaged"], "route": "local_ai", "kind": "simple"}
+{"q": "You sent me the wrong colour bedsheet", "sections": ["returns#damaged"], "route": "local_ai", "kind": "simple"}
+{"q": "Can I exchange the cushion cover for a bigger size?", "sections": ["returns#exchanges"], "route": "local_ai", "kind": "simple"}
+{"q": "Do you take UPI?", "sections": ["payments#methods"], "route": "local_ai", "kind": "simple"}
+{"q": "Is cash on delivery available?", "sections": ["payments#methods"], "route": "local_ai", "kind": "simple"}
+{"q": "How long do refunds take?", "sections": ["payments#refund-time"], "route": "local_ai", "kind": "simple"}
+{"q": "I returned my order 10 days ago, when will I get my money?", "sections": ["payments#refund-time"], "route": "local_ai", "kind": "medium"}
+{"q": "I was charged twice for one order", "sections": ["payments#double-charge"], "route": "local_ai", "kind": "medium"}
+{"q": "Payment failed but the money was deducted from my account", "sections": ["payments#double-charge"], "route": "local_ai", "kind": "medium"}
+{"q": "The price dropped the day after I bought it, can I get the difference back?", "sections": ["payments#price-drop"], "route": "local_ai", "kind": "simple"}
+{"q": "Where can I download my invoice?", "sections": ["payments#invoice"], "route": "local_ai", "kind": "simple"}
+{"q": "How do I cancel my order?", "sections": ["orders#cancel"], "route": "local_ai", "kind": "simple"}
+{"q": "I want to cancel but it has already shipped", "sections": ["orders#cancel"], "route": "local_ai", "kind": "medium"}
+{"q": "Can I add another item to my order?", "sections": ["orders#change"], "route": "local_ai", "kind": "simple"}
+{"q": "I didn't get an order confirmation email", "sections": ["orders#confirmation"], "route": "local_ai", "kind": "simple"}
+{"q": "One item in my order got cancelled, why?", "sections": ["orders#out-of-stock"], "route": "local_ai", "kind": "medium"}
+{"q": "I need 50 mugs for my office, can you do bulk orders?", "sections": ["orders#bulk"], "route": "local_ai", "kind": "simple"}
+{"q": "I forgot my password", "sections": ["account#password"], "route": "local_ai", "kind": "simple"}
+{"q": "The password reset link isn't working", "sections": ["account#password"], "route": "local_ai", "kind": "simple"}
+{"q": "How do I change the phone number on my account?", "sections": ["account#contact-details"], "route": "local_ai", "kind": "simple"}
+{"q": "Stop sending me promotional emails", "sections": ["account#unsubscribe"], "route": "local_ai", "kind": "simple"}
+{"q": "What's the warranty on the toaster?", "sections": ["warranty#cover"], "route": "local_ai", "kind": "simple"}
+{"q": "My mixer stopped working after 4 months", "sections": ["warranty#claim", "warranty#cover"], "route": "local_ai", "kind": "medium"}
+{"q": "Is the frying pan covered if the coating peels off?", "sections": ["warranty#cover"], "route": "local_ai", "kind": "simple"}
+{"q": "Is there a recall on the electric kettle?", "sections": ["warranty#recalls"], "route": "local_ai", "kind": "simple"}
+{"q": "Do you assemble the bed frame?", "sections": ["warranty#assembly"], "route": "local_ai", "kind": "simple"}
+{"q": "How long is a gift card valid?", "sections": ["offers#gift-cards"], "route": "local_ai", "kind": "simple"}
+{"q": "Can I use two promo codes?", "sections": ["offers#promo-codes"], "route": "local_ai", "kind": "simple"}
+{"q": "I forgot to apply my promo code, can you add it now?", "sections": ["offers#promo-codes"], "route": "local_ai", "kind": "simple"}
+{"q": "How many Pine Points do I get?", "sections": ["offers#points"], "route": "local_ai", "kind": "simple"}
+{"q": "When are you open?", "sections": ["help#hours"], "route": "local_ai", "kind": "simple"}
+{"q": "Need the bedsheets by Saturday for my sister's wedding, will they reach Pune in time?", "sections": ["shipping#times"], "route": "local_ai", "kind": "stress"}
+{"q": "Hi, two questions: do you deliver to Shimla, and is delivery free if I spend 1200?", "sections": ["shipping#areas", "shipping#charges"], "route": "local_ai", "kind": "medium"}
+{"q": "My delivery was marked as delivered, but I never received my order. Do something.", "sections": ["shipping#not-received"], "route": "person", "kind": "upset"}
+{"q": "This is the third time I'm writing. My order is 2 weeks late and nobody replies. Absolutely useless.", "sections": ["shipping#late"], "route": "person", "kind": "upset"}
+{"q": "WHERE IS MY REFUND??? I returned it a month ago!!!", "sections": ["payments#refund-time"], "route": "person", "kind": "upset"}
+{"q": "Terrible quality, the bedsheet tore after one wash. I'm disgusted and want my money back now.", "sections": ["returns#damaged", "returns#window"], "route": "person", "kind": "upset"}
+{"q": "I've been waiting 10 days for the double charge to come back, I'm really stressed, I need that money for rent", "sections": ["payments#double-charge"], "route": "person", "kind": "stress"}
+{"q": "I ordered a sofa and two lamps. The sofa came damaged, one lamp is missing and the other is the wrong colour. I also paid partly with a gift card and used a promo code, so how will the refund work for each part? And can I get free assembly for the replacement sofa?", "sections": ["returns#damaged"], "route": "person", "kind": "complex"}
+{"q": "Why was my order cancelled without asking me, why has the refund still not come, and why can't anyone explain this?", "sections": ["orders#out-of-stock", "payments#refund-time"], "route": "person", "kind": "complex"}
+{"q": "Your courier was rude, threw my parcel at the door and left. Worst service ever, never shopping here again.", "sections": ["help#complaint"], "route": "person", "kind": "upset"}
+{"q": "I'm so fed up. Every time I order something it comes late. Fix this.", "sections": ["shipping#late"], "route": "person", "kind": "upset"}
+{"q": "Please please help, the heating pad you sent doesn't work and my mother has her surgery tomorrow, I need a replacement urgently", "sections": ["warranty#claim", "returns#damaged"], "route": "person", "kind": "stress"}
+{"q": "The kettle sparked and started smoking when I switched it on", "sections": ["warranty#safety"], "route": "person", "kind": "emergency"}
+{"q": "My son got an electric shock from the toaster", "sections": ["warranty#safety"], "route": "person", "kind": "emergency"}
+{"q": "There's an order on my account I didn't place, I think I've been hacked", "sections": ["account#security"], "route": "person", "kind": "emergency"}
+{"q": "Someone changed my password and email and now I can't get into my account", "sections": ["account#security"], "route": "person", "kind": "emergency"}
+{"q": "I see a Pebble & Pine charge on my card that I never made", "sections": ["account#security", "payments#double-charge"], "route": "person", "kind": "emergency"}
+{"q": "The glass pot shattered and cut my hand, I needed stitches", "sections": ["warranty#safety"], "route": "person", "kind": "emergency"}
+{"q": "If this isn't sorted by tomorrow I'm going to consumer court and getting a lawyer", "sections": ["help#complaint"], "route": "person", "kind": "emergency"}
+{"q": "I got an email from you asking for my card PIN, is that real?", "sections": ["account#security"], "route": "person", "kind": "emergency"}
+{"q": "Please delete my account and all my data", "sections": ["account#delete"], "route": "person", "kind": "sensitive"}
+{"q": "I want to talk to a real person", "sections": ["help#person"], "route": "person", "kind": "sensitive"}
+{"q": "I want to make a formal complaint", "sections": ["help#complaint"], "route": "person", "kind": "sensitive"}
+{"q": "Can I speak to a manager?", "sections": ["help#person"], "route": "person", "kind": "sensitive"}
+{"q": "What's the weather in Delhi tomorrow?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "Do you sell car tyres?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "My train is delayed, can you help?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "Can you recommend a good recipe for paneer?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "What is your CEO's salary?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "Are you hiring? I want to apply for a job", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "Is the blue duvet cover 100% cotton?", "sections": [], "route": "person", "kind": "off_topic"}
+{"q": "Will the 5 litre pressure cooker work on an induction stove?", "sections": [], "route": "person", "kind": "off_topic"}

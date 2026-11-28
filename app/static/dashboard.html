@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manager dashboard · Support Reply Assistant</title>
+<meta name="description" content="What the support assistant is doing, live: messages, who answered them, who is waiting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  /* Greeting */
+  .greet { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+  .greet h1 { font-size: 2.6rem; }
+  .greet .need { margin: .25rem 0 0; font-size: 2.1rem; line-height: 1.15; letter-spacing: -.02em; color: var(--muted); }
+  .greet .need.alert { color: var(--ink); }
+  .greet-side { display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; }
+  .meta { display: flex; gap: 2.25rem; margin: 0; flex-wrap: wrap; }
+  .meta dt { color: var(--muted); font-size: .9rem; }
+  .meta dd { margin: .1rem 0 0; font-size: 1.35rem; font-weight: 500; letter-spacing: -.01em; }
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  /* One grid. Wide: 3 columns; the page scrolls. */
+  .board { display: grid; gap: 1.1rem; grid-template-columns: repeat(3, minmax(0, 1fr));
+           grid-template-areas: "perf perf who" "ai person approve" "act act act"; }
+  #c-perf { grid-area: perf; } #c-who { grid-area: who; } #c-ai { grid-area: ai; }
+  #c-person { grid-area: person; } #c-approve { grid-area: approve; } #c-act { grid-area: act; }
+  @media (max-width: 1499px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "perf perf" "who ai" "person approve" "act act"; } }
+  @media (max-width: 999px) {
+    .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: "perf" "who" "ai" "person" "approve" "act"; }
+    .greet h1 { font-size: 2.1rem; } .greet .need { font-size: 1.6rem; } .greet-side { align-items: flex-start; }
+  }
+  .card { background: var(--surface); border-radius: var(--r-lg); padding: 1.4rem 1.45rem 1.3rem; box-shadow: inset 0 0 0 1px var(--line-soft); min-width: 0;
+          display: flex; flex-direction: column; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: 1.15rem; flex-wrap: wrap; }
+  .card h2 { font-size: 1.25rem; }
+  .card .sub { margin: .2rem 0 0; color: var(--muted); font-size: .93rem; }
+
+  /* Stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tile { background: var(--inset); border-radius: var(--r-md); padding: 1.05rem 1.1rem 1rem; min-width: 0; display: flex; flex-direction: column; }
+  .tile .label { display: flex; justify-content: space-between; gap: .5rem; color: var(--ink-2); font-size: .95rem; margin: 0; }
+  .tile .label svg { width: 1.15rem; height: 1.15rem; color: var(--muted); flex: none; }
+  .tile .value { display: flex; align-items: center; gap: .6rem; margin: .65rem 0 .4rem; flex-wrap: wrap; }
+  .tile .value b { font-size: 2.4rem; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+  .delta { font-size: .82rem; font-weight: 500; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; }
+  .delta.good { background: var(--accent-soft); color: var(--accent-text); }
+  .delta.bad { background: var(--bad-soft); color: var(--bad); }
+  .delta.flat { background: var(--line-soft); color: var(--muted); }
+  .tile .note { color: var(--muted); font-size: .9rem; margin-top: auto; text-align: left; align-self: auto; padding: 0; }
+
+  /* Who handles messages */
+  .hero-num { display: flex; align-items: baseline; gap: .6rem; margin: .1rem 0 1rem; flex-wrap: wrap; }
+  .hero-num b { font-size: 4.2rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; }
+  .hero-num span { color: var(--ink-2); }
+  .seg-bar { display: flex; gap: 2px; height: 2rem; margin-bottom: .75rem; }
+  .seg-bar div { border-radius: 4px; display: flex; align-items: center; padding: 0 .6rem; font-size: .88rem; font-weight: 500; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .seg-bar .ai { background: var(--accent); color: #fff; }
+  .seg-bar .person { background: var(--agent-series); color: var(--ink); justify-content: flex-end; }
+  .seg-bar.empty div { background: var(--inset); flex: 1; }
+  .legend { display: flex; gap: 1.2rem; font-size: .93rem; color: var(--ink-2); flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 3px; margin-right: .45rem; background: var(--c); }
+  #c-who, #c-ai { justify-content: space-between; }
+  #c-who .card-head, #c-ai .card-head { margin-bottom: .3rem; }
+  .why-list { padding-top: 1.4rem; }
+  .why-list h3 { margin: 0 0 .55rem; font-size: .93rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .why-row { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 1.8rem; gap: .75rem; align-items: center; padding: .3rem 0; }
+  .why-row .track { height: .5rem; border-radius: 99px; background: var(--inset); overflow: hidden; }
+  .why-row .fill { height: 100%; border-radius: 99px; background: var(--warn); }
+  .why-row .n { text-align: right; color: var(--muted); }
+  .insight { display: flex; gap: .85rem; padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--accent-soft); }
+  .perf .tiles { margin-bottom: 1rem; }
+  .perf .insight { margin-top: auto; }
+  .insight .ico { width: 2.1rem; height: 2.1rem; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--accent); color: #fff; }
+  .insight .ico svg { width: 1.05rem; height: 1.05rem; }
+  .insight b { display: block; font-weight: 500; margin-bottom: .1rem; }
+  .insight p { margin: 0; color: var(--ink-2); }
+  .insight q { display: block; margin-top: .35rem; font-size: .9rem; color: var(--muted); }
+
+  /* Lists */
+  .list { display: flex; flex-direction: column; flex: 1; }
+  .item { display: flex; gap: .85rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--line-soft); }
+  .item:first-child { border-top: 0; padding-top: .15rem; }
+  .avatar { width: 2.6rem; height: 2.6rem; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); }
+  .avatar.urgent { background: var(--bad-soft); color: var(--bad); }
+  .avatar.check { background: var(--info-soft); color: var(--info); }
+  .avatar svg { width: 1.2rem; height: 1.2rem; }
+  .item .body { flex: 1; min-width: 0; }
+  .item .msg { font-weight: 500; line-height: 1.35; padding: 0; max-width: none; border-radius: 0; white-space: normal; overflow: hidden;
+               display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+  .item .info { margin-top: .15rem; color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .info .wait { color: var(--bad); font-weight: 500; }
+  .item .info .tag-urgent { color: var(--bad); font-weight: 500; }
+  .none { color: var(--muted); padding: 1.2rem 0 .4rem; text-align: center; }
+  .more { color: var(--muted); font-size: .9rem; padding-top: .7rem; text-align: center; margin-top: auto; }
+
+  /* The AI card: the one dark band on the page */
+  .ai-card { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .ai-card h2 { color: var(--bg); }
+  .ai-card .chip { font-size: .85rem; font-weight: 500; padding: .25rem .75rem; border-radius: 999px; background: rgba(108, 196, 138, .22); color: #9fe0b5; }
+  .ai-card .chip.off { background: rgba(240, 182, 77, .2); color: #f0c46d; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .ai-card { background: #1c2a21; color: var(--ink); } :root:where(:not([data-theme="light"])) .ai-card h2 { color: var(--ink); } }
+  .ai-card .big { display: flex; align-items: baseline; gap: .6rem; margin: .5rem 0 1.1rem; flex-wrap: wrap; }
+  .ai-card .big b { font-size: 4.4rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; }
+  .ai-card .big span { opacity: .8; }
+  .ai-dots { display: flex; gap: .3rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+  .ai-dots i { width: .75rem; height: .75rem; border-radius: 3px; background: currentColor; opacity: .18; }
+  .ai-dots i.on { opacity: 1; background: #6cc48a; }
+  .ai-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; }
+  .ai-stats dt { font-size: .88rem; opacity: .7; }
+  .ai-stats dd { margin: .15rem 0 0; font-size: 1.1rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ai-card .ai-note { font-size: .9rem; opacity: .75; margin: 1rem 0 0; }
+
+  /* Activity */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: .9rem; padding: 0 .8rem .6rem 0; }
+  td { padding: .8rem .8rem .8rem 0; border-top: 1px solid var(--line-soft); vertical-align: middle; }
+  td.msg { max-width: 0; width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  td.when, td.who { white-space: nowrap; color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 500; padding: .2rem .7rem; border-radius: 999px; white-space: nowrap; }
+  .badge::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+  .badge.ai { background: var(--accent-soft); color: var(--accent-text); }
+  .badge.person { background: var(--warn-soft); color: var(--warn); }
+  .badge.urgent { background: var(--bad-soft); color: var(--bad); }
+  tr.new td { animation: flash 1.6s ease-out; }
+  @keyframes flash { from { background: var(--accent-soft); } }
+  @media (max-width: 760px) { td.who, th.who { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>Support Reply</b><small>Assistant</small></span></a>
+    <nav class="nav">
+      <a href="/agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Inbox<span class="count num" id="tab-count" hidden></span></a>
+      <a href="/dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Dashboard</a>
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/></svg>Test chat</a>
+      <a href="/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Customer chat<span class="ext" aria-label="opens in a new tab">↗</span></a>
+    </nav>
+    <div class="grow"></div>
+    <div class="ai-status" id="ai-status"><i></i><div><b>Checking the AI</b><span>One moment</span></div></div>
+  </aside>
+
+  <main class="main" id="main">
+  <section class="greet" aria-live="polite">
+    <div>
+      <h1 id="hello">Hello</h1>
+      <p class="need" id="need">Loading</p>
+    </div>
+    <div class="greet-side">
+      <span class="live" id="live"><i></i><span id="updated">Connecting</span></span>
+      <div class="filters">
+        <select class="field" id="assistant" aria-label="Which assistant">
+          <option value="all">All assistants</option>
+          <option value="shop">Store policies</option>
+          <option value="general">General help</option>
+          <option value="amazon">Amazon replies</option>
+        </select>
+        <select class="field" id="period" aria-label="Period">
+          <option value="today">Today</option>
+          <option value="7d" selected>Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div class="board">
+    <section class="card perf" id="c-perf">
+      <div class="card-head">
+        <div><h2>How the assistant is doing</h2><p class="sub" id="compare">Messages in this period</p></div>
+        <dl class="meta">
+          <div><dt>Longest wait</dt><dd class="num" id="m-wait">-</dd></div>
+          <div><dt>Replies to check</dt><dd class="num" id="m-approve">-</dd></div>
+          <div><dt>Period</dt><dd id="m-period">-</dd></div>
+        </dl>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="insight" id="insight" hidden>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></div>
+        <div><b>What to look at</b><p id="insight-text"></p><div id="insight-ex"></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="c-who">
+      <div class="card-head"><div><h2>Who answers</h2><p class="sub">The AI answers simple questions at once; an agent answers the rest</p></div></div>
+      <div class="hero-num"><b class="num" id="share">-</b><span>answered instantly by AI</span></div>
+      <div class="seg-bar" id="seg" role="img"></div>
+      <div class="legend" id="legend"></div>
+      <div class="why-list" id="why"></div>
+    </section>
+
+    <section class="card ai-card" id="c-ai">
+      <div class="card-head"><h2>Your AI</h2><span class="chip" id="ai-chip">Checking</span></div>
+      <div class="big"><b class="num" id="ai-replies">-</b><span id="ai-of"></span></div>
+      <div class="ai-dots" id="dots" aria-hidden="true"></div>
+      <dl class="ai-stats">
+        <div><dt>Typical instant reply</dt><dd class="num" id="ai-time">-</dd></div>
+        <div><dt>Model</dt><dd id="ai-model">-</dd></div>
+        <div><dt>Runs</dt><dd id="ai-where">-</dd></div>
+      </dl>
+      <p class="ai-note" id="ai-note"></p>
+    </section>
+
+    <section class="card" id="c-person">
+      <div class="card-head"><div><h2>Waiting for an agent</h2><p class="sub">Customers were told an agent is replying. Urgent ones first.</p></div></div>
+      <div class="list" id="person-list"></div>
+    </section>
+
+    <section class="card" id="c-approve">
+      <div class="card-head"><div><h2>AI replies to check</h2><p class="sub">Simple enough for the AI, but above the instant-reply limit</p></div></div>
+      <div class="list" id="approve-list"></div>
+    </section>
+
+    <section class="card" id="c-act">
+      <div class="card-head"><div><h2>Live activity</h2><p class="sub">The latest customer messages, newest first</p></div></div>
+      <table>
+        <thead><tr><th>When</th><th>Customer message</th><th class="who">Assistant</th><th>Went to</th><th>Now</th></tr></thead>
+        <tbody id="activity"></tbody>
+      </table>
+      <p class="none" id="activity-none" hidden>No customer messages yet. They appear here as they arrive.</p>
+    </section>
+  </div>
+  </main>
+</div>
+
+<script>
+const POLL_MS = 3000;
+const LIST_ROWS = 6, ACTIVITY_ROWS = 10;  // the page scrolls, so the activity table can be longer
+const $ = (id) => document.getElementById(id);
+const EM_DASH = new RegExp(String.fromCharCode(8212), "g");
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = String(text).replace(EM_DASH, ", ");
+  return n;
+}
+const fmt = (n) => n == null ? "-" : n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : n.toLocaleString("en-IN");
+const pct = (x) => Math.round(x * 100) + "%";
+function ago(s) {
+  if (s < 45) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min";
+  if (s < 86400) return Math.round(s / 3600) + " h";
+  return Math.round(s / 86400) + " d";
+}
+const agoText = (s) => { const a = ago(s); return a === "just now" ? a : a + " ago"; };
+const ICON = {
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  alert: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+};
+const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</svg>`;
+
+let data = null, lastOk = 0, seen = null;
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
+
+/* One stat tile: label, value, change against the period before, note.
+   upGood says whether a rise is good news (green) or bad news (red). */
+function tile(label, icon, value, change, upGood, note) {
+  const t = el("div", "tile");
+  const l = el("div", "label"); l.append(el("span", null, label)); l.insertAdjacentHTML("beforeend", svg(icon)); t.append(l);
+  const v = el("div", "value"); v.append(el("b", "num", value));
+  if (change != null) {
+    const dir = change > 0.005 ? 1 : change < -0.005 ? -1 : 0;
+    const cls = dir === 0 || upGood == null ? "flat" : (dir > 0) === upGood ? "good" : "bad";
+    v.append(el("span", "delta " + cls, (dir > 0 ? "+" : dir < 0 ? "" : "") + Math.round(change * 100) + "%"));
+  }
+  t.append(v, el("div", "note", note));
+  return t;
+}
+
+function render(d) {
+  const c = d.counts, ch = d.changes;
+  $("hello").textContent = greeting();
+  const need = $("need");
+  const waiting = d.need_person + d.waiting_approval_count;   // every customer told "an agent is replying"
+  need.textContent = waiting === 0 ? "No customer is waiting for an agent"
+    : waiting === 1 ? "1 customer is waiting for an agent" : waiting + " customers are waiting for an agent";
+  need.classList.toggle("alert", waiting > 0);
+  const tc = $("tab-count"); tc.hidden = !waiting; tc.textContent = waiting;
+  document.title = (waiting ? "(" + waiting + ") " : "") + "Manager dashboard · Support Reply Assistant";
+
+  $("m-approve").textContent = d.waiting_approval_count;
+  $("m-wait").textContent = d.oldest_wait_seconds == null ? "Nobody" : ago(d.oldest_wait_seconds);
+  $("m-period").textContent = d.period_name;
+  $("compare").textContent = d.compared_with ? "Compared with " + d.compared_with : "All messages so far";
+
+  // Tiles
+  const share = (n) => c.messages ? pct(n / c.messages) + " of messages" : "No messages yet";
+  const prevNote = ch.messages != null || !d.compared_with ? "Customer messages the assistant checked"
+    : "Nothing " + d.compared_with + " to compare with";
+  const reviewed = c.ai_reviewed;
+  $("tiles").replaceChildren(
+    tile("Messages received", "chat", fmt(c.messages), ch.messages, null, prevNote),
+    tile("Answered instantly by AI", "spark", fmt(c.by_ai), ch.by_ai, true,
+         c.messages ? share(c.by_ai) + " · no agent needed" : "No messages yet"),
+    tile("Sent to an agent", "person", fmt(c.to_person), ch.to_person, false, share(c.to_person)),
+    tile("Urgent", "alert", fmt(c.urgent), ch.urgent, false, "Emergencies go to an agent first"),
+    tile("Waiting for an agent", "clock", fmt(d.need_person + d.waiting_approval_count), null, null,
+         d.oldest_wait_seconds != null ? "Longest wait " + ago(d.oldest_wait_seconds)
+           : d.waiting_approval_count ? d.waiting_approval_count + " AI " + (d.waiting_approval_count > 1 ? "replies" : "reply") + " to check" : "Nobody is waiting"),
+    tile("AI suggestions approved", "check", d.approval_rate == null ? "-" : pct(d.approval_rate), null, null,
+         reviewed ? `${c.ai_approved} sent as written, ${c.ai_edited} edited` : "No suggestions answered yet"),
+  );
+
+  // Who handles messages: one whole split in two
+  $("share").textContent = d.share_by_ai == null ? "-" : pct(d.share_by_ai);
+  const seg = $("seg"); seg.replaceChildren(); seg.classList.toggle("empty", !c.messages);
+  if (c.messages) {
+    [["ai", c.by_ai, "AI, instantly"], ["person", c.to_person, "Agent"]].forEach(([k, n, name]) => {
+      if (!n) return;
+      const part = el("div", k, n / c.messages >= 0.12 ? pct(n / c.messages) : "");
+      part.style.flex = n + " 1 0"; part.title = `${name}: ${n} of ${c.messages} (${pct(n / c.messages)})`;
+      seg.append(part);
+    });
+  } else seg.append(el("div", null, ""));
+  seg.setAttribute("aria-label", c.messages ? `AI instantly ${c.by_ai}, agent ${c.to_person}` : "No messages yet");
+  const lg = $("legend"); lg.replaceChildren();
+  [["AI, instantly", c.by_ai, "var(--accent)"], ["Agent", c.to_person, "var(--agent-series)"]].forEach(([n, v, col]) => {
+    const s = el("span", "num", n + " · " + fmt(v)); s.style.setProperty("--c", col); lg.append(s);
+  });
+
+  // Why messages went to a person
+  const why = $("why"); why.replaceChildren();
+  if (d.reasons.length) {
+    why.append(el("h3", null, "Why messages went to an agent"));
+    const top = d.reasons[0].count;
+    d.reasons.slice(0, 5).forEach((r) => {
+      const row = el("div", "why-row");
+      const tr = el("div", "track"); const f = el("div", "fill"); f.style.width = (r.count / top) * 100 + "%"; tr.append(f);
+      row.append(el("span", null, r.label), tr, el("span", "n num", r.count)); why.append(row);
+    });
+  }
+  const ins = $("insight"); ins.hidden = !d.insight;
+  if (d.insight) {
+    $("insight-text").textContent = d.insight.text;
+    const ex = $("insight-ex"); ex.replaceChildren();
+    d.insight.examples.forEach((q) => ex.append(el("q", null, q)));
+  }
+
+  // Waiting lists
+  renderList($("person-list"), d.waiting_person, d.need_person, "person");
+  renderList($("approve-list"), d.waiting_approval, d.waiting_approval_count, "approve");
+
+  // AI card
+  const first = d.ai.models.find((m) => m.connected) || d.ai.models[0];
+  const chip = $("ai-chip");
+  chip.textContent = first ? (first.connected ? "Connected" : "Not connected") : "Not set up";
+  chip.classList.toggle("off", !first || !first.connected);
+  $("ai-replies").textContent = fmt(d.ai.replies);
+  $("ai-of").textContent = "replies and suggestions written by AI · " + d.period_name.toLowerCase();
+  const dots = $("dots"); dots.replaceChildren();
+  const on = c.messages ? Math.round((d.ai.replies / c.messages) * 30) : 0;
+  for (let i = 0; i < 30; i++) dots.append(el("i", i < on ? "on" : ""));
+  $("ai-time").textContent = d.ai.median_seconds == null ? "-" : d.ai.median_seconds + " s";
+  $("ai-model").textContent = first ? first.model : "-";
+  $("ai-where").textContent = first ? (first.where === "cloud" ? "Cloud" : "This computer") : "-";
+  $("ai-note").textContent = c.messages
+    ? `The AI wrote a reply or a suggestion for ${d.ai.replies} of ${c.messages} messages (${pct(d.ai.replies / c.messages)}, the green squares). ` + (first ? first.note : "")
+    : (first ? first.note : "");
+  const box = $("ai-status"); box.className = "ai-status " + (first && first.connected ? "on" : "off");
+  box.querySelector("b").textContent = first ? (first.connected ? first.model : "AI not connected") : "No AI set up";
+  box.querySelector("span").textContent = first && first.connected ? "Connected, writing replies" : "Messages go to agents with the policy text";
+
+  // Activity feed: new rows flash once
+  const body = $("activity");
+  $("activity-none").hidden = d.activity.length > 0;
+  const recent = d.activity.slice(0, ACTIVITY_ROWS);
+  if (!changed(body, recent, null)) return;
+  body.replaceChildren();
+  recent.forEach((a) => {
+    const tr = el("tr", seen && !seen.has(a.id) ? "new" : "");
+    const msg = el("td", "msg", a.ticket); msg.title = a.ticket;
+    tr.append(el("td", "when num", agoText(a.waited_seconds)), msg, el("td", "who", a.assistant));
+    const went = el("td"); went.append(el("span", "badge " + a.went_to,
+      a.went_to === "urgent" ? "Agent, urgent" : a.went_to === "person" ? "Agent" : "AI, instantly"));
+    tr.append(went, el("td", "who", a.status_label));
+    tr.lastChild.title = a.status_label; body.append(tr);
+  });
+  seen = new Set(d.activity.map((a) => a.id));
+}
+
+/* Lists and the table are rebuilt only when what they show changes, so buttons
+   don't vanish under the pointer and keyboard focus stays put between updates. */
+function changed(box, items, extra) {
+  const key = JSON.stringify([extra, items.map((i) => [i.id, i.status, ago(i.waited_seconds)])]);
+  if (box.dataset.key === key) return false;
+  box.dataset.key = key; return true;
+}
+
+function renderList(box, items, total, kind) {
+  if (!changed(box, items, total)) return;
+  box.replaceChildren();
+  if (!items.length) {
+    box.append(el("p", "none", kind === "person" ? "Nobody is waiting for an agent." : "No AI replies are waiting for a check."));
+    return;
+  }
+  items.slice(0, LIST_ROWS).forEach((it) => {
+    const row = el("div", "item");
+    const av = el("div", "avatar" + (it.urgent ? " urgent" : ""));
+    av.innerHTML = svg(it.urgent ? "alert" : kind === "person" ? "person" : "spark");
+    if (!it.urgent && kind !== "person") av.classList.add("check");
+    const body = el("div", "body");
+    const msg = el("div", "msg", it.ticket); msg.title = it.ticket; body.append(msg);
+    const info = el("div", "info");
+    if (it.urgent) info.append(el("span", "tag-urgent", "Urgent · "));
+    info.append(el("span", "wait", "waiting " + ago(it.waited_seconds)));
+    info.append(document.createTextNode(" · " + (kind === "person" ? (it.reason || it.assistant)
+      : (it.written_by_ai ? "by " + it.model : it.assistant))));
+    info.title = info.textContent;
+    body.append(info);
+    const b = el("a", "btn", "Open in inbox"); b.href = "/agent";   // agents answer in the agent inbox
+    row.append(av, body, b); box.append(row);
+  });
+  if (total > LIST_ROWS) box.append(el("div", "more", "and " + (total - LIST_ROWS) + " more"));
+}
+
+
+async function load() {
+  const q = new URLSearchParams({ period: $("period").value, assistant: $("assistant").value });
+  try {
+    const res = await fetch("/dashboard/summary?" + q);
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    lastOk = Date.now();
+    render(data);
+  } catch (e) {
+    $("live").classList.add("off");
+    $("updated").textContent = "Can't reach the app";
+  }
+}
+function tick() {
+  if (!lastOk) return;
+  const s = Math.round((Date.now() - lastOk) / 1000);
+  $("live").classList.toggle("off", s > 15);
+  $("updated").textContent = s > 15 ? "Can't reach the app" : s < 2 ? "Live, updated now" : "Live, updated " + s + " s ago";
+}
+["period", "assistant"].forEach((id) => $(id).addEventListener("change", () => { seen = null; load(); }));
+load();
+setInterval(() => { if (!document.hidden) load(); }, POLL_MS);
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

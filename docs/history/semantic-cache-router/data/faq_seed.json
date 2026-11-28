@@ -1,0 +1,602 @@
+[
+  {
+    "answer": "Example only — replace with the real, current figure before demoing; date-sensitive questions must NOT be cached (see router fresh rule).",
+    "cacheable": false,
+    "paraphrases": [
+      "How much is hostel accommodation this year?",
+      "Tell me the hostel fee for the current academic year"
+    ],
+    "question": "What are the hostel fees for this year?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real college procedure.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to get a bonafide certificate?",
+      "Where can I request a bonafide certificate?"
+    ],
+    "question": "How do I apply for a bonafide certificate?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real product flow.",
+    "cacheable": true,
+    "paraphrases": [
+      "I forgot my password, how can I reset it?",
+      "Where is the password reset option?"
+    ],
+    "question": "How do I reset my password?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "I lost my ID card, how do I get a new one?",
+      "What is the process for a duplicate ID card?"
+    ],
+    "question": "How do I get my ID card replaced if I lose it?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where is the college library located?",
+      "When does the library open and close?"
+    ],
+    "question": "Where is the library and what are its opening hours?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to take leave from college?",
+      "How can I apply for leave?"
+    ],
+    "question": "How do I apply for a leave of absence?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Which documents are required to register for exams?",
+      "What do I need to submit for exam registration?"
+    ],
+    "question": "What documents do I need for exam registration?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — attendance is personal data, never cache it; replace with the real portal flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Where can I see my attendance record?",
+      "How can I view my attendance percentage?"
+    ],
+    "question": "How do I check my attendance?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — date-sensitive, never cache; replace with the real academic calendar before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "What is the start date of the next semester?",
+      "When do classes begin next semester?"
+    ],
+    "question": "When does the semester start?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — date-sensitive, never cache; replace with the real deadline before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "When is the fee payment deadline this semester?",
+      "By when do I have to pay my fees?"
+    ],
+    "question": "What is the last date to pay semester fees?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the scholarship application process?",
+      "Where do I apply for scholarships?"
+    ],
+    "question": "How do I apply for a scholarship?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How can I join a student club?",
+      "What is the process to join a society?"
+    ],
+    "question": "How do I register for a club or society?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How do I turn in my assignment?",
+      "Where should I upload my assignment?"
+    ],
+    "question": "Where do I submit my assignment?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to request a transcript?",
+      "Where can I apply for my transcript?"
+    ],
+    "question": "How do I get a transcript?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "When can I check in to the hostel?",
+      "What time does hostel check-in start?"
+    ],
+    "question": "What is the hostel check-in time?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "I lost something on campus, who do I contact?",
+      "Where do I report lost property?"
+    ],
+    "question": "How do I report a lost item on campus?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to book a computer lab?",
+      "How can I reserve a lab session?"
+    ],
+    "question": "How do I book a lab slot?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Is there a dress code for labs?",
+      "What should I wear in the lab?"
+    ],
+    "question": "What is the dress code for lab sessions?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the re-evaluation process for exams?",
+      "How can I request re-evaluation?"
+    ],
+    "question": "How do I apply for re-evaluation of an answer script?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — date-sensitive, never cache; replace with the real exam schedule before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "What are the dates for mid-sem exams?",
+      "When do midterms start?"
+    ],
+    "question": "When are the mid-semester exams?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — personal results, never cache; replace with the real portal flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Where can I check my results?",
+      "How do I view my exam scores?"
+    ],
+    "question": "How do I get my exam results?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How do I get my internship approved by the college?",
+      "What form do I need for internship approval?"
+    ],
+    "question": "What is the process for internship approval from college?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I change my elective after registration?",
+      "What is the process to switch electives?"
+    ],
+    "question": "How do I change my elective subject?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I get first aid on campus?",
+      "Is there a medical room in college?"
+    ],
+    "question": "Where is the medical room on campus?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process for a student railway pass?",
+      "Where do I apply for a train concession?"
+    ],
+    "question": "How do I apply for a railway concession pass?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How many books can I borrow from the library?",
+      "For how long can I keep a library book?"
+    ],
+    "question": "What are the library borrowing rules?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the Wi-Fi password for campus?",
+      "How do I connect to college Wi-Fi?"
+    ],
+    "question": "How do I access the campus Wi-Fi?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the hostel application process?",
+      "Where do I apply for a hostel room?"
+    ],
+    "question": "How do I apply for hostel accommodation?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How much attendance do I need to appear for exams?",
+      "What is the minimum attendance percentage?"
+    ],
+    "question": "What is the attendance requirement to sit for exams?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process for a no-dues certificate?",
+      "Where do I apply for no-dues clearance?"
+    ],
+    "question": "How do I get a no-dues certificate?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Who is my faculty mentor and how do I reach them?",
+      "How can I book time with my mentor?"
+    ],
+    "question": "How do I contact my faculty mentor?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How do I correct my name on the marksheet?",
+      "My name is wrong on my marksheet, what do I do?"
+    ],
+    "question": "What is the procedure for a name correction on my marksheet?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — personal document, never cache; replace with the real portal flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Where can I download my exam admit card?",
+      "How do I get my hall ticket?"
+    ],
+    "question": "How do I download my admit card?",
+    "tenant_id": "college-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I update the email on my invoice?",
+      "How do I change the email address for billing?"
+    ],
+    "question": "How do I change my billing email?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to cancel my plan?",
+      "How can I end my subscription?"
+    ],
+    "question": "How do I cancel my subscription?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How can I move from free to paid?",
+      "What is the process to upgrade my account?"
+    ],
+    "question": "How do I upgrade to a paid plan?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How can I add a team member?",
+      "What is the process to invite someone to my team?"
+    ],
+    "question": "How do I invite a teammate to my workspace?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I download all my data?",
+      "What is the process to export my workspace data?"
+    ],
+    "question": "How do I export my data?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to close my account?",
+      "How can I permanently delete my account?"
+    ],
+    "question": "How do I delete my account?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How can I turn on 2FA?",
+      "Where do I set up two-factor authentication?"
+    ],
+    "question": "How do I enable two-factor authentication?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Which cards can I pay with?",
+      "Do you accept UPI payments?"
+    ],
+    "question": "What payment methods do you accept?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "I lost my API key, how do I get a new one?",
+      "Where can I regenerate my API key?"
+    ],
+    "question": "How do I reset my API key?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I update my password?",
+      "How do I set a new password?"
+    ],
+    "question": "How do I change my password?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the support email?",
+      "How can I reach the support team?"
+    ],
+    "question": "How do I contact support?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I get a refund if I cancel?",
+      "How do refunds work?"
+    ],
+    "question": "What is your refund policy?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — account-specific usage, never cache; replace with the real dashboard flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Where can I see how much I have used this month?",
+      "How do I view my usage limits?"
+    ],
+    "question": "How do I check my current usage?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — account-specific, never cache; replace with the real dashboard flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Which plan am I on?",
+      "How do I check my subscription plan?"
+    ],
+    "question": "What is my current plan?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What is the process to add a webhook?",
+      "Where do I configure webhooks?"
+    ],
+    "question": "How do I set up a webhook?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I connect Slack to my workspace?",
+      "What is the Slack integration setup?"
+    ],
+    "question": "How do I integrate with Slack?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I rename my workspace?",
+      "How do I update my workspace name?"
+    ],
+    "question": "How do I change my workspace name?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — account-specific document, never cache; replace with the real billing flow before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Where can I find my invoices?",
+      "How do I get a copy of my invoice?"
+    ],
+    "question": "How do I download an invoice?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "What browsers are supported?",
+      "Do I need to install anything to use this?"
+    ],
+    "question": "What are the system requirements?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I report an issue?",
+      "How do I submit a bug report?"
+    ],
+    "question": "How do I report a bug?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Where can I suggest a new feature?",
+      "How do I submit a feature request?"
+    ],
+    "question": "How do I request a feature?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I enable single sign-on?",
+      "What is the process to set up SSO?"
+    ],
+    "question": "How do I set up SSO login?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "How can I turn off email notifications?",
+      "Where do I change my notification preferences?"
+    ],
+    "question": "How do I manage notification settings?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I hand over my workspace to someone else?",
+      "What is the process to change workspace owner?"
+    ],
+    "question": "How do I transfer ownership of a workspace?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I use my own domain?",
+      "What is the process to set up a custom domain?"
+    ],
+    "question": "How do I add a custom domain?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — live status, never cache; replace with the real status page before demoing.",
+    "cacheable": false,
+    "paraphrases": [
+      "Is there a service outage right now?",
+      "Where can I see system status?"
+    ],
+    "question": "How do I check the status of an outage?",
+    "tenant_id": "saas-helpdesk"
+  },
+  {
+    "answer": "Example only — replace with the real procedure before demoing.",
+    "cacheable": true,
+    "paraphrases": [
+      "Can I switch to a cheaper plan?",
+      "What is the process to downgrade?"
+    ],
+    "question": "How do I downgrade my plan?",
+    "tenant_id": "saas-helpdesk"
+  }
+]

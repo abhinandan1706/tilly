@@ -1,0 +1,13 @@
+.venv/
+var/
+__pycache__/
+.pytest_cache/
+.env
+*.db
+# Twitter-derived data (real people's tweets, CC BY-NC-SA): stays on this computer.
+# Without it the Amazon mode is off and its 5 tests skip; rebuild with scripts/prep_brand.py.
+data/brands/
+data/twitter_eval*.json*
+# these two reports quote sample tweets
+reports/brand_eval_amazonhelp.json
+reports/draft_eval.json

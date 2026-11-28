@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test chat · Support Reply Assistant</title>
+<meta name="description" content="Ask what a customer might ask and see what they would get, and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  /* Test chat: the conversation on the left (sticky), why it went that way on the right. */
+  .seg { display: inline-flex; gap: .2rem; padding: .25rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-soft); flex-wrap: wrap; }
+  .seg button { border: 0; background: none; border-radius: 999px; min-height: 2.5rem; padding: 0 1rem; font-weight: 500; font-size: .95rem; color: var(--ink-2);
+                transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease); }
+  .seg button:active { transform: scale(.97); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+  @media (max-width: 1199px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line-soft); min-width: 0; }
+
+  /* Chat */
+  .chat { position: sticky; top: 1.25rem; display: flex; flex-direction: column; height: calc(100vh - 2.5rem); min-height: 32rem; }
+  @media (max-width: 1199px) { .chat { position: static; height: 75vh; } }
+  .chat-head { padding: 1rem 1.3rem; border-bottom: 1px solid var(--line-soft); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .chat-head b { font-size: 1.1rem; font-weight: 500; }
+  .chat-head small { display: block; color: var(--muted); font-size: .88rem; }
+  .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem 1.3rem; }
+  .row { display: flex; margin: 0 0 .8rem; }
+  .row.me { justify-content: flex-end; }
+  .bubble { max-width: 85%; padding: .75rem 1rem; border-radius: 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+  .me .bubble { background: var(--ink); color: var(--bg); border-bottom-right-radius: .35rem; }
+  .them .bubble { background: var(--inset); border-bottom-left-radius: .35rem; border: 0; text-align: left; box-shadow: inset 0 0 0 2px transparent;
+                  transition: box-shadow var(--t-hover) ease, transform var(--t-press) var(--ease); }
+  button.bubble { cursor: pointer; }
+  button.bubble:active { transform: scale(.99); }
+  .them .bubble.on { box-shadow: inset 0 0 0 2px var(--accent-text); }
+  @media (hover: hover) and (pointer: fine) { button.bubble:not(.on):hover { box-shadow: inset 0 0 0 2px var(--line); } }
+  .tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; margin-bottom: .2rem; }
+  .tag::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+  .tag.ai { color: var(--accent-text); } .tag.agent { color: var(--warn); } .tag.urgent { color: var(--bad); } .tag.draft { color: var(--info); }
+  .bubble .hint { display: block; margin-top: .4rem; font-size: .82rem; color: var(--muted); }
+  .typing { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink-2); font-size: .95rem; }
+  .hello { text-align: center; color: var(--muted); padding: 2.5rem 1rem; }
+  .hello b { display: block; color: var(--ink); font-size: 1.2rem; font-weight: 500; margin-bottom: .25rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0 1.3rem .75rem; }
+  .chip { border: 0; background: var(--inset); color: var(--ink-2); border-radius: 999px; min-height: 2.25rem; padding: .35rem .9rem; font-size: .9rem; text-align: left;
+          transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease); }
+  .chip:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) { .chip:hover { background: color-mix(in srgb, var(--inset) 80%, var(--ink) 8%); color: var(--ink); } }
+  .composer { padding: 0 1.3rem 1.2rem; }
+  .composer form { display: flex; gap: .6rem; align-items: flex-end; border: 1px solid var(--line); border-radius: 1.4rem; padding: .4rem .4rem .4rem 1rem; background: var(--surface);
+                   transition: border-color var(--t-hover) ease, box-shadow var(--t-hover) ease; }
+  .composer form:focus-within { border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .composer textarea { flex: 1; border: 0; background: none; resize: none; min-height: 1.6rem; max-height: 9rem; padding: .5rem 0; line-height: 1.5; }
+  .composer textarea:focus { outline: none; }
+  .send { border: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--accent); color: #fff;
+          transition: transform var(--t-press) var(--ease), opacity var(--t-hover) ease; }
+  .send:active:not(:disabled) { transform: scale(.94); }
+  .send:disabled { opacity: .4; cursor: default; }
+  .send svg { width: 1.15rem; height: 1.15rem; }
+  .error { color: var(--bad); font-size: .92rem; margin: .5rem 0 0 .4rem; }
+  .error:empty { display: none; }
+
+  /* Analysis */
+  .analysis-empty { padding: 3.5rem 2rem; text-align: center; color: var(--muted); }
+  .analysis-empty b { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 500; margin-bottom: .35rem; }
+  .hero { padding: 1.4rem 1.5rem; margin-bottom: 1rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .hero .icon { width: 2.8rem; height: 2.8rem; border-radius: .8rem; flex: none; display: grid; place-items: center; }
+  .hero .icon svg { width: 1.4rem; height: 1.4rem; }
+  .hero.ok .icon { background: var(--accent-soft); color: var(--accent-text); }
+  .hero.check .icon { background: var(--info-soft); color: var(--info); }
+  .hero.human .icon { background: var(--warn-soft); color: var(--warn); }
+  .hero.urgent .icon { background: var(--bad-soft); color: var(--bad); }
+  .who-body { flex: 1; min-width: 0; }
+  .eyebrow { display: block; font-size: .875rem; font-weight: 500; color: var(--muted); margin-bottom: .1rem; }
+  .hero h2 { font-size: 1.5rem; }
+  .hero p { margin: .35rem 0 0; color: var(--ink-2); }
+  .reasons { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+  .reason { font-size: .9rem; padding: .35rem .75rem; border-radius: var(--r-sm); background: var(--warn-soft); color: var(--warn); }
+  .reason.ok { background: var(--accent-soft); color: var(--accent-text); }
+  .models { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1.1rem 0 .6rem; }
+  .model { border-radius: var(--r-md); padding: .85rem 1rem; background: var(--inset); opacity: .6; }
+  .model.on { opacity: 1; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent-text); }
+  .model b { display: block; font-weight: 500; }
+  .model small { color: var(--ink-2); font-size: .9rem; }
+  .model .id { font-size: .85rem; color: var(--muted); margin-top: .3rem; display: block; }
+  .small { font-size: .92rem; margin: 0; }
+  .section { padding: 1.35rem 1.5rem; margin-bottom: 1rem; }
+  .section-head { display: flex; align-items: baseline; gap: .65rem; margin-bottom: .2rem; }
+  .step-n { font-size: .85rem; font-weight: 500; color: var(--accent-text); }
+  .section h3 { font-size: 1.2rem; }
+  .section .sub { color: var(--ink-2); font-size: .95rem; margin: .2rem 0 1.1rem; }
+  .group-title { margin: 1.8rem 0 .8rem .2rem; font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .reply { position: relative; border-radius: var(--r-md); padding: 1.05rem 1.2rem 1.05rem 1.35rem; background: var(--inset); white-space: pre-wrap; line-height: 1.65; }
+  .reply::before { content: ""; position: absolute; left: 0; top: .9rem; bottom: .9rem; width: 3px; border-radius: 3px; background: var(--accent-text); }
+  .ph { background: var(--info-soft); color: var(--info); border-radius: .3rem; padding: .05rem .35rem; font-weight: 500; }
+  .reply-actions { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: .7rem; }
+  .ghost { border: 0; background: var(--inset); box-shadow: inset 0 0 0 1px var(--line-soft); border-radius: 999px; min-height: 2.5rem; padding: 0 1rem; font-size: .92rem;
+           font-weight: 500; white-space: nowrap; flex: none; transition: transform var(--t-press) var(--ease); }
+  .ghost:active { transform: scale(.97); }
+  .facts { margin: .9rem 0 0; padding: .8rem 1rem; border-radius: var(--r-md); font-size: .95rem; }
+  .facts b { font-weight: 500; }
+  .facts.ok { background: var(--accent-soft); color: var(--accent-text); } .facts.bad { background: var(--warn-soft); color: var(--warn); }
+  .facts ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+  details { margin-top: .7rem; }
+  summary { cursor: pointer; color: var(--accent-text); font-size: .92rem; font-weight: 500; width: fit-content; }
+  details p { margin: .5rem 0 0; color: var(--ink-2); white-space: pre-wrap; }
+  .bar-row { margin-bottom: .9rem; }
+  .bar-top { display: flex; justify-content: space-between; gap: .8rem; margin-bottom: .35rem; }
+  .bar-top .v { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .95rem; }
+  .track { position: relative; height: .5rem; border-radius: 99px; background: var(--line-soft); }
+  .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: var(--accent-text); transition: width .3s var(--ease); }
+  .fill.warn { background: var(--warn); }
+  .limit { position: absolute; top: -.35rem; bottom: -.35rem; width: 2px; border-radius: 2px; background: var(--ink); opacity: .5; }
+  .limit-label { position: absolute; top: .8rem; transform: translateX(-50%); font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .score-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin-bottom: .5rem; }
+  .score-head b { font-size: 2.1rem; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .score-box { margin-bottom: 2.2rem; }
+  .part { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) 4rem; gap: .3rem 1rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--line-soft); }
+  .part:first-of-type { border-top: 0; }
+  .part .name { font-weight: 500; }
+  .part .pts { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; }
+  .part .why { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 640px) { .part { grid-template-columns: 1fr 3.5rem; } .part .track { grid-column: 1 / -1; grid-row: 2; } }
+  .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  @media (max-width: 1500px) { .checks { grid-template-columns: 1fr; } }
+  .check { border-radius: var(--r-md); padding: .9rem 1rem 1rem; background: var(--inset); }
+  .check.flag { box-shadow: inset 0 0 0 2px var(--warn); }
+  .check .top { display: flex; justify-content: space-between; gap: .8rem; align-items: flex-start; }
+  .check .q { font-weight: 500; }
+  .badge { font-size: .8rem; font-weight: 500; padding: .15rem .6rem; border-radius: 999px; white-space: nowrap; }
+  .badge.ok { background: var(--accent-soft); color: var(--accent-text); } .badge.human { background: var(--warn-soft); color: var(--warn); }
+  .check .res { margin: .35rem 0 .7rem; color: var(--ink-2); }
+  .check .track { margin-bottom: 1.4rem; }
+  .check .rule { color: var(--muted); font-size: .9rem; }
+  .check .note, p.note { text-align: left; align-self: auto; padding: 0; color: var(--muted); font-size: .9rem; margin-top: .6rem; }
+  .cases { display: grid; gap: .7rem; }
+  .case { border-radius: var(--r-md); padding: .9rem 1rem; background: var(--inset); }
+  .case .meta { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); font-weight: 500; }
+  .case .msg { margin: .25rem 0 .6rem; padding: 0; max-width: none; border-radius: 0; }
+  .case .ans { color: var(--ink-2); }
+  .case .head { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .5rem; }
+  .case .head b { font-weight: 500; }
+  .case .topic { display: block; font-size: .85rem; color: var(--muted); }
+  .foot { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .4rem; }
+  .stat { font-size: .88rem; color: var(--muted); border-radius: 999px; padding: .2rem .8rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .reveal { animation: enter var(--t-enter) var(--ease) both; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>Support Reply</b><small>Assistant</small></span></a>
+    <nav class="nav">
+      <a href="/agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Inbox<span class="count num" id="tab-count" hidden></span></a>
+      <a href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Dashboard</a>
+      <a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/></svg>Test chat</a>
+      <a href="/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Customer chat<span class="ext" aria-label="opens in a new tab">↗</span></a>
+    </nav>
+    <div class="grow"></div>
+    <div class="ai-status" id="status"><i></i><div><b>Checking the AI</b><span>One moment</span></div></div>
+  </aside>
+
+  <main class="main" id="main">
+  <div class="page-head">
+    <div>
+      <h1>Test chat</h1>
+      <p>Ask what a customer might ask. You see what they would get, and on the right, why. Test messages never reach the inbox or the dashboard.</p>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="Answer using">
+      <button type="button" data-mode="shop" aria-pressed="true">Store policies</button>
+      <button type="button" data-mode="general" aria-pressed="false">General help</button>
+      <button type="button" data-mode="amazon" aria-pressed="false">Amazon's past replies</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="card chat" aria-label="Test conversation">
+      <div class="chat-head">
+        <div><b id="chat-title">Pebble &amp; Pine customer chat</b><small id="mode-note"></small></div>
+        <button class="btn" id="clear" type="button">Clear chat</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="examples"></div>
+      <div class="composer">
+        <form id="form">
+          <textarea id="msg" rows="1" placeholder="Type a customer message" aria-label="Customer message" maxlength="5000"></textarea>
+          <button class="send" id="go" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="error" id="error" role="alert"></div>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="card analysis-empty" id="empty">
+        <b>Why the assistant answered the way it did</b>
+        Send a message on the left. Who answers, the suggested reply, the complexity score, the safety checks and the policies it used appear here. Click any reply in the chat to see its analysis again.
+      </div>
+      <div id="result" hidden></div>
+    </section>
+  </div>
+  </main>
+</div>
+
+<script>
+const MODES = {
+  shop: { title: "Pebble & Pine customer chat", note: "Store policies of a made-up shop. The same handling as the real customer chat." },
+  general: { title: "General help articles", note: "27 generic help articles (Bitext sample data). Older mode, for comparison.", brand: null },
+  amazon: { title: "Amazon's past replies", note: "54,008 real AmazonHelp replies from 2017. Older mode, for comparison.", brand: "AmazonHelp" },
+};
+const EXAMPLES = {
+  shop: ["How long do refunds take?", "Can I return a pillow I already opened?",
+         "My delivery was marked as delivered, but I never received my order. Do something.",
+         "The kettle sparked and started smoking when I switched it on", "Is the blue duvet cover 100% cotton?"],
+  general: ["I forgot my password and can't log in", "I want a refund for my order", "Do you ship to Canada?",
+            "Why was I charged twice? This is ridiculous!!!"],
+  amazon: ["My parcel was due yesterday and tracking hasn't updated", "I was charged for Prime after my free trial, can I get a refund?",
+           "Third time asking. The driver keeps leaving my package in the rain. Sort it out."],
+};
+const STEPS = { shop: ["Finding policies", "Running safety checks", "Scoring the message", "The AI is writing"],
+                general: ["Finding the topic", "Running checks", "Picking a model"], amazon: ["Finding similar past questions", "Running checks", "Picking a reply"] };
+const EM_DASH = new RegExp(String.fromCharCode(8212), "g");
+const clean = (s) => String(s).replace(EM_DASH, ", ");
+const pct = (x) => Math.round(x * 100) + "%";
+const topic = (s) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = clean(text);
+  return n;
+}
+const ICON = {
+  person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  urgent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+};
+
+let mode = "shop", turns = [], selected = null, busy = false;
+// turns: { mode, text, result?, error?, pending? }
+
+function withPlaceholders(text) {
+  const f = document.createDocumentFragment();
+  clean(text).split(/(\{\{[^}]+\}\})/).forEach((part) => {
+    if (/^\{\{.+\}\}$/.test(part)) f.append(el("span", "ph", part.slice(2, -2)));
+    else if (part) f.append(document.createTextNode(part));
+  });
+  return f;
+}
+
+/* A bar with optional limit markers: [{at, label}] */
+function bar(value, limits, warn) {
+  const t = el("div", "track");
+  const f = el("div", "fill" + (warn ? " warn" : "")); t.append(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = Math.max(0, Math.min(1, value)) * 100 + "%"; }));
+  (limits || []).forEach(({ at, label }) => {
+    const l = el("div", "limit"); l.style.left = `calc(${at * 100}% - 1px)`; t.append(l);
+    const lab = el("div", "limit-label", label); lab.style.left = at * 100 + "%"; t.append(lab);
+  });
+  return t;
+}
+
+function section(n, title, sub) {
+  const s = el("div", "card section reveal");
+  const h = el("div", "section-head"); if (n != null) h.append(el("span", "step-n", "Step " + n)); h.append(el("h3", null, title));
+  s.append(h); if (sub) s.append(el("p", "sub", sub));
+  return s;
+}
+
+function copyButton(text) {
+  const copy = el("button", "ghost", "Copy reply"); copy.type = "button";
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(clean(text)); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy reply", 1400); } catch (e) {} };
+  return copy;
+}
+
+/* ---------- The chat ---------- */
+function setMode(next) {
+  mode = next;
+  document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === next)));
+  $("chat-title").textContent = MODES[mode].title; $("mode-note").textContent = MODES[mode].note;
+  renderExamples(); checkStatus();
+}
+document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
+
+function renderExamples() {
+  const box = $("examples"); box.replaceChildren();
+  EXAMPLES[mode].forEach((t) => { const c = el("button", "chip", t); c.type = "button"; c.onclick = () => send(t); box.append(c); });
+}
+
+/* What the reply bubble says: for the store, exactly what the customer would see. */
+function replyBubble(turn, i) {
+  const r = turn.result;
+  const b = el("button", "bubble" + (selected === i ? " on" : "")); b.type = "button";
+  b.onclick = () => { selected = i; renderChat(); renderAnalysis(); };
+  if (turn.mode === "shop") {
+    const instant = r.delivery === "instant";
+    b.append(el("span", "tag " + (instant ? "ai" : r.urgent ? "urgent" : "agent"),
+      instant ? "Sent instantly by the AI" : r.urgent ? "Urgent: goes to an agent" : "Goes to an agent"));
+    b.append(document.createElement("br"));
+    b.append(document.createTextNode(clean(r.customer_sees)));
+    b.append(el("span", "hint", instant ? "Click to see why" : (r.draft ? "The agent gets a suggested reply. " : "") + "Click to see why"));
+  } else {
+    b.append(el("span", "tag " + (r.escalated ? "agent" : "draft"), r.escalated ? "Sent to a person" : "Suggested reply, waits for approval"));
+    b.append(document.createElement("br"));
+    b.append(r.draft ? withPlaceholders(r.draft) : document.createTextNode("No reply suggested."));
+    b.append(el("span", "hint", "Click to see why"));
+  }
+  return b;
+}
+
+function renderChat() {
+  const log = $("log"); log.replaceChildren();
+  if (!turns.length) {
+    const h = el("div", "hello"); h.append(el("b", null, "Start a test conversation"), document.createTextNode("Type below or pick an example."));
+    log.append(h);
+  }
+  turns.forEach((t, i) => {
+    const me = el("div", "row me"); me.append(el("div", "bubble", t.text)); log.append(me);
+    const them = el("div", "row them");
+    if (t.pending) {
+      const b = el("div", "bubble"); const ty = el("span", "typing"); const d = el("span", "dots"); d.append(el("i"), el("i"), el("i"));
+      ty.append(d, el("span", null, t.step || "Checking")); b.append(ty); them.append(b);
+    } else if (t.error) {
+      const b = el("div", "bubble"); b.append(el("span", "tag urgent", "Something went wrong"), document.createElement("br"), document.createTextNode(t.error)); them.append(b);
+    } else them.append(replyBubble(t, i));
+    log.append(them);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+  busy = true; $("go").disabled = true; $("error").textContent = ""; $("msg").value = ""; grow();
+  const turn = { mode, text, pending: true, step: STEPS[mode][0] };
+  turns.push(turn); renderChat();
+  let k = 0;
+  const steps = setInterval(() => { k = Math.min(k + 1, STEPS[turn.mode].length - 1); turn.step = STEPS[turn.mode][k]; renderChat(); }, 900);
+  try {
+    const shop = turn.mode === "shop";
+    const history = turns.slice(0, -1).filter((t) => t.mode === "shop" && t.result)
+      .flatMap((t) => t.result.delivery === "instant"   // the "an agent is replying" notice is not an answer
+        ? [{ who: "customer", text: t.text }, { who: "us", text: t.result.customer_sees }] : [{ who: "customer", text: t.text }]);
+    const res = await fetch(shop ? "/shop/draft" : "/draft", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(shop ? { ticket: text, history } : { ticket: text, brand: MODES[turn.mode].brand }) });
+    if (!res.ok) throw new Error("The server answered with code " + res.status + ".");
+    turn.result = await res.json();
+    selected = turns.length - 1;
+  } catch (e) {
+    turn.error = e.message;
+  } finally {
+    clearInterval(steps); turn.pending = false; busy = false; $("go").disabled = false;
+    renderChat(); renderAnalysis(); checkStatus(); $("msg").focus();
+  }
+}
+
+function grow() { const t = $("msg"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 9 * 18) + "px"; }
+$("msg").addEventListener("input", grow);
+$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("msg").value); } });
+$("form").addEventListener("submit", (e) => { e.preventDefault(); send($("msg").value); });
+$("clear").onclick = () => { turns = []; selected = null; renderChat(); renderAnalysis(); $("msg").focus(); };
+
+/* Is an AI connected? And how many customer questions wait for an agent (for the tab badge)? */
+async function checkStatus() {
+  try {
+    const s = await (await fetch("/shop/status")).json();
+    const box = $("status");
+    box.className = "ai-status " + (s.local_ai_connected ? "on" : "off");
+    box.querySelector("b").textContent = s.local_ai_connected ? s.model : "AI not connected";
+    box.querySelector("span").textContent = s.local_ai_connected ? "Connected, writing replies" : "Messages go to agents with the policy text";
+    box.title = (s.ais || []).map((a) => a.note).join(" ") || s.note;
+  } catch (e) { /* the status box is a nicety */ }
+  try {
+    const q = await (await fetch("/agent/queue")).json();
+    const tc = $("tab-count"); tc.hidden = !q.count; tc.textContent = q.count;
+  } catch (e) { /* the badge is only a nicety */ }
+}
+
+/* ---------- The analysis ---------- */
+function renderAnalysis() {
+  const turn = turns[selected];
+  const out = $("result");
+  if (!turn || !turn.result) { out.hidden = true; $("empty").hidden = false; return; }
+  $("empty").hidden = true; out.hidden = false; out.replaceChildren();
+  if (turn.mode === "shop") renderShop(turn.result, out); else renderGeneral(turn.result, out);
+  [...out.children].forEach((n, i) => { n.style.animationDelay = [0, 40, 70, 95, 115, 130, 140][Math.min(i, 6)] + "ms"; });   // short, uneven stagger
+  if (window.innerWidth < 1100) out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderShop(r, out) {
+  const toPerson = r.to === "person";
+  const instant = r.delivery === "instant";
+  const checkFirst = !instant && !toPerson;   // the AI wrote it, an agent checks it first
+  const aiName = r.local_ai.model || "the AI";   // e.g. "Gemini 3.1 Flash Lite"
+
+  // 1. Who answers
+  const kind = r.urgent ? "urgent" : instant ? "ok" : checkFirst ? "check" : "human";
+  const hero = el("div", "card hero reveal " + kind);
+  const icon = el("div", "icon"); icon.innerHTML = r.urgent ? ICON.urgent : instant ? ICON.ok : checkFirst ? ICON.check : ICON.person;
+  const body = el("div", "who-body");
+  body.append(el("span", "eyebrow", "Who answers"));
+  body.append(el("h2", null, r.urgent ? "An agent, urgently" : instant ? "The AI, instantly"
+    : checkFirst ? "An agent, starting from the AI's reply" : "An agent from the support team"));
+  body.append(el("p", null, instant ? "Simple enough to send straight away: the customer got the AI's reply within seconds."
+    : "The customer sees: \"" + r.customer_sees + "\" Here is why:"));
+  const rs = el("div", "reasons");
+  r.reasons.forEach((t) => rs.append(el("span", "reason" + (instant ? " ok" : ""), t)));
+  body.append(rs);
+  const models = el("div", "models");
+  const ai = el("div", "model" + (toPerson ? "" : " on"));
+  ai.append(el("b", null, aiName),
+            el("small", null, instant ? "Answers on its own" : checkFirst ? "Writes the reply, an agent checks it" : "Suggests a reply for the agent"),
+            el("span", "id", r.local_ai.connected || r.local_ai.used ? "Connected" : "Not connected"));
+  const person = el("div", "model" + (instant ? "" : " on"));
+  person.append(el("b", null, "Agent"), el("small", null, instant ? "Not needed" : "Approves or edits, then sends"));
+  if (r.urgent) person.append(el("span", "id", "Urgent: handle first"));
+  models.append(ai, person); body.append(models);
+  body.append(el("p", "muted small", r.local_ai.note));
+  if (r.local_ai.error) body.append(el("p", "muted small", (r.local_ai.used ? "Backup used. " : "") + "Error: " + r.local_ai.error));
+  hero.append(icon, body); out.append(hero);
+
+  // 2. The reply
+  let s = section(null, instant ? "The reply the customer got" : "Suggested reply for the agent");
+  if (r.draft) {
+    const rep = el("div", "reply"); rep.append(withPlaceholders(r.draft)); s.append(rep);
+    const actions = el("div", "reply-actions");
+    actions.append(el("span", "muted", r.draft_note + (r.placeholders.length ? " Highlighted parts are filled in before sending." : "")));
+    actions.append(copyButton(r.draft)); s.append(actions);
+  } else s.append(el("p", "muted", r.draft_note));
+  if (r.fact_check) {
+    const f = el("div", "facts " + (r.fact_check.passed ? "ok" : "bad"));
+    f.append(el("b", null, r.fact_check.passed ? "Fact check passed: every number and source in the reply comes from the policies." : "Fact check failed:"));
+    if (r.fact_check.problems.length) { const ul = el("ul"); r.fact_check.problems.forEach((x) => ul.append(el("li", null, x))); f.append(ul); }
+    s.append(f);
+  }
+  if (r.ai_text) { const d = document.createElement("details"); d.append(el("summary", null, "Show the AI's rejected reply"), el("p", null, r.ai_text)); s.append(d); }
+  out.append(s);
+
+  // 3. How it was decided
+  out.append(el("h4", "group-title reveal", "How the assistant decided"));
+  s = section(1, "Complexity score", `Five parts add up to a score from 0 to 1. Under ${r.instant_limit.toFixed(2)}: the AI answers instantly. `
+    + `From ${r.instant_limit.toFixed(2)} to ${r.limit.toFixed(2)}: an agent checks the AI's reply first. From ${r.limit.toFixed(2)}: an agent answers.`);
+  const sb = el("div", "score-box");
+  const sh = el("div", "score-head"); sh.append(el("b", null, r.score.toFixed(2)), el("span", "muted", "instant under " + r.instant_limit.toFixed(2) + " · agent from " + r.limit.toFixed(2)));
+  sb.append(sh, bar(r.score, [{ at: r.instant_limit, label: "instant " + r.instant_limit.toFixed(2) }, { at: r.limit, label: "agent " + r.limit.toFixed(2) }], r.score >= r.limit));
+  s.append(sb);
+  r.parts.forEach((p) => {
+    const row = el("div", "part");
+    row.append(el("span", "name", p.name), bar(p.value, null, p.value >= 0.5), el("span", "pts", "+" + p.points.toFixed(2)));
+    row.append(el("span", "why", p.why + " (weight " + p.weight.toFixed(2) + ")"));
+    s.append(row);
+  });
+  if (r.decided_by === "rule") s.append(el("p", "note muted", "A safety check already sent this to an agent, so the score did not decide it."));
+  out.append(s);
+
+  s = section(2, "Safety checks", "Any check marked \"Goes to a person\" decides it straight away, whatever the score says.");
+  const grid = el("div", "checks");
+  r.rules.forEach((c) => {
+    const box = el("div", "check" + (c.triggered ? " flag" : ""));
+    const top = el("div", "top"); top.append(el("span", "q", c.label));
+    top.append(el("span", "badge " + (c.triggered ? "human" : "ok"), c.triggered ? "Goes to a person" : "Passed"));
+    box.append(top, el("div", "res", c.result)); grid.append(box);
+  });
+  s.append(grid); out.append(s);
+
+  s = section(3, "Policies found", "The 3 closest of the store's policy sections. These are what the AI reads.");
+  const list = el("div", "cases");
+  r.policies.forEach((p, i) => {
+    const box = el("div", "case");
+    const head = el("div", "head");
+    const t = el("div"); t.append(el("span", "topic", p.topic), el("b", null, p.title)); head.append(t);
+    if (p.person_only) head.append(el("span", "badge human", "Person only"));
+    else if (i === 0) head.append(el("span", "badge ok", "Top pick"));
+    box.append(head);
+    const top = el("div", "bar-top"); top.append(el("span", "muted", "Alike in meaning"), el("span", "v", pct(p.meaning)));
+    box.append(top, bar(p.meaning));
+    const d = document.createElement("details"); d.append(el("summary", null, "Show policy text"), el("p", null, p.text));
+    box.append(d); list.append(box);
+  });
+  s.append(list);
+  s.append(el("p", "note muted", "Closest in meaning: " + pct(r.coverage) + " alike. Below " + pct(r.policy_floor) +
+    ", the message counts as not covered by our policies. The order also weighs shared words."));
+  out.append(s);
+
+  const foot = el("div", "foot reveal");
+  foot.append(el("span", "stat", "Handled in " + (r.latency_ms / 1000).toFixed(1) + " s"), el("span", "stat", "Test message #" + r.id));
+  out.append(foot);
+}
+
+function renderGeneral(r, out) {
+  const flagged = r.checks.filter((c) => c.to_human);
+  const hero = el("div", "card hero reveal " + (r.escalated ? "human" : "ok"));
+  const icon = el("div", "icon"); icon.innerHTML = r.escalated ? ICON.person : ICON.ok;
+  const body = el("div", "who-body");
+  body.append(el("span", "eyebrow", "Who answers"));
+  body.append(el("h2", null, r.escalated ? "A person" : "The assistant drafts, a person approves"));
+  body.append(el("p", null, r.escalated ? "A support agent handles this message. Here is why:" : "Every check passed. An agent approves, edits or rejects the suggested reply."));
+  if (flagged.length) { const rs = el("div", "reasons"); flagged.forEach((c) => rs.append(el("span", "reason", c.label.replace(/\?$/, "") + ": " + c.result))); body.append(rs); }
+  hero.append(icon, body); out.append(hero);
+
+  let s = section(null, "Suggested reply");
+  if (r.draft) {
+    const rep = el("div", "reply"); rep.append(withPlaceholders(r.draft)); s.append(rep);
+    const actions = el("div", "reply-actions");
+    actions.append(el("span", "muted", (r.placeholders.length ? "Highlighted parts are filled in by the agent. " : "") + (r.escalated ? "Shown to the agent as a starting point." : "")));
+    actions.append(copyButton(r.draft)); s.append(actions);
+  } else s.append(el("p", "muted", "No reply suggested. A person will write it, because none of the saved answers clearly fit this message."));
+  out.append(s);
+
+  out.append(el("h4", "group-title reveal", "How the assistant decided"));
+  if (r.similar_cases && r.similar_cases.length) {
+    s = section(1, "Similar questions Amazon answered before", "The message is compared with 54,008 real past conversations. These are the closest.");
+    const list = el("div", "cases");
+    r.similar_cases.slice(0, 3).forEach((c) => {
+      const box = el("div", "case");
+      const meta = el("div", "meta"); meta.append(el("span", null, "Customer"), el("span", null, pct(c.similarity) + " alike"));
+      box.append(meta, el("div", "msg", c.ticket));
+      const m2 = el("div", "meta"); m2.append(el("span", null, "Amazon replied")); box.append(m2);
+      const ans = el("div", "ans"); ans.append(withPlaceholders(c.reply)); box.append(ans);
+      list.append(box);
+    });
+    s.append(list);
+  } else {
+    s = section(1, "What the message is about", "Matched against 27 help topics. A longer bar means the assistant is more sure.");
+    r.candidates.forEach((c) => {
+      const row = el("div", "bar-row");
+      const top = el("div", "bar-top"); top.append(el("span", null, topic(c.intent)), el("span", "v", pct(c.score)));
+      row.append(top, bar(c.score)); s.append(row);
+    });
+  }
+  out.append(s);
+
+  s = section(2, "Checks before replying", "If any check is marked \"Goes to a person\", a support agent takes over.");
+  const grid = el("div", "checks");
+  r.checks.forEach((c) => {
+    const box = el("div", "check" + (c.to_human ? " flag" : ""));
+    const top = el("div", "top"); top.append(el("span", "q", c.label));
+    top.append(el("span", "badge " + (c.to_human ? "human" : "ok"), c.to_human ? "Goes to a person" : "Passed"));
+    box.append(top, el("div", "res", c.result));
+    if (c.value != null) box.append(bar(c.value, c.limit != null ? [{ at: c.limit, label: "limit " + pct(c.limit) }] : null, c.to_human));
+    box.append(el("div", "rule", c.rule));
+    if (c.note) box.append(el("div", "note", c.note));
+    grid.append(box);
+  });
+  s.append(grid); out.append(s);
+
+  s = section(3, "Which AI model would write the reply", "Calm, simple messages use the Fast model. Upset, sensitive, long or tricky ones use the Advanced model.");
+  const models = el("div", "models");
+  [["cheap", "Fast model", "Quick and low cost"], ["strong", "Advanced model", "More careful, costs more"]].forEach(([tier, name, sub]) => {
+    const m = el("div", "model" + (r.route.tier === tier ? " on" : ""));
+    m.append(el("b", null, name), el("small", null, sub));
+    if (r.route.tier === tier) m.append(el("span", "id", r.route.model));
+    models.append(m);
+  });
+  s.append(models, el("p", null, r.route.why), el("p", "muted", r.route.note));
+  out.append(s);
+
+  const foot = el("div", "foot reveal");
+  foot.append(el("span", "stat", "Handled in " + Math.round(r.latency_ms) + " ms"), el("span", "stat", "Test message #" + r.id));
+  out.append(foot);
+}
+
+setMode("shop");
+renderChat();
+setInterval(() => { if (!document.hidden) checkStatus(); }, 15000);
+$("msg").focus();
+</script>
+</body>
+</html>

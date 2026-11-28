@@ -1,0 +1,58 @@
+{
+  "upset_tweets": 192,
+  "tweets": 300,
+  "detectors": {
+    "old keyword rule": {
+      "dev": {
+        "precision": 0.962,
+        "recall": 0.549,
+        "f1": 0.699
+      },
+      "test": {
+        "precision": 0.961,
+        "recall": 0.485,
+        "f1": 0.645
+      },
+      "bitext_calm_sample_flagged_pct": 0.1
+    },
+    "frustration cues only": {
+      "dev": {
+        "precision": 0.906,
+        "recall": 0.637,
+        "f1": 0.748
+      },
+      "test": {
+        "precision": 0.921,
+        "recall": 0.693,
+        "f1": 0.791
+      },
+      "bitext_calm_sample_flagged_pct": 2.2
+    },
+    "emotion model >= 0.15": {
+      "dev": {
+        "precision": 0.915,
+        "recall": 0.593,
+        "f1": 0.72
+      },
+      "test": {
+        "precision": 0.881,
+        "recall": 0.584,
+        "f1": 0.702
+      },
+      "bitext_calm_sample_flagged_pct": 8.2
+    },
+    "emotion model >= 0.15 or cues (shipped)": {
+      "dev": {
+        "precision": 0.9,
+        "recall": 0.791,
+        "f1": 0.842
+      },
+      "test": {
+        "precision": 0.871,
+        "recall": 0.802,
+        "f1": 0.835
+      },
+      "bitext_calm_sample_flagged_pct": 9.2
+    }
+  }
+}

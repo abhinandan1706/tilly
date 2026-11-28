@@ -1,0 +1,138 @@
+{
+  "tickets": 3000,
+  "source": "data\\brands\\amazonhelp\\test.jsonl",
+  "followed_up_rate": 0.5773333333333334,
+  "to_ai": 1001,
+  "person_rules": {
+    "Do our policies cover it?": 1288,
+    "Is the topic one only a person handles?": 146,
+    "Is it an emergency?": 64,
+    "Does the customer ask for a person?": 18
+  },
+  "bands": [
+    {
+      "band": "0.00-0.10",
+      "messages": 150,
+      "followed_up_rate": 0.48
+    },
+    {
+      "band": "0.10-0.20",
+      "messages": 374,
+      "followed_up_rate": 0.5454545454545454
+    },
+    {
+      "band": "0.20-0.30",
+      "messages": 1123,
+      "followed_up_rate": 0.5743544078361532
+    },
+    {
+      "band": "0.30-0.40",
+      "messages": 437,
+      "followed_up_rate": 0.597254004576659
+    },
+    {
+      "band": "0.40-1.00",
+      "messages": 916,
+      "followed_up_rate": 0.6004366812227074
+    }
+  ],
+  "auc_score_vs_followed_up": 0.5326100913587982,
+  "instant_sweep": [
+    {
+      "limit": 0.1,
+      "instant": 146,
+      "instant_share": 0.048666666666666664,
+      "followed_up_instant": 0.4794520547945205,
+      "followed_up_checked": 0.5684210526315789
+    },
+    {
+      "limit": 0.15,
+      "instant": 289,
+      "instant_share": 0.09633333333333334,
+      "followed_up_instant": 0.5190311418685121,
+      "followed_up_checked": 0.5702247191011236
+    },
+    {
+      "limit": 0.2,
+      "instant": 487,
+      "instant_share": 0.16233333333333333,
+      "followed_up_instant": 0.5277207392197125,
+      "followed_up_checked": 0.5817120622568094
+    },
+    {
+      "limit": 0.25,
+      "instant": 625,
+      "instant_share": 0.20833333333333334,
+      "followed_up_instant": 0.536,
+      "followed_up_checked": 0.5877659574468085
+    },
+    {
+      "limit": 0.3,
+      "instant": 748,
+      "instant_share": 0.24933333333333332,
+      "followed_up_instant": 0.5467914438502673,
+      "followed_up_checked": 0.5810276679841897
+    },
+    {
+      "limit": 0.4,
+      "instant": 1001,
+      "instant_share": 0.33366666666666667,
+      "followed_up_instant": 0.5554445554445554,
+      "followed_up_checked": null
+    }
+  ],
+  "sample_instant": [
+    "Amazon India selling Gillette razor cartridges charging 28% GST instead of 18% GST to be charged from 15/11/2017. Please investigate and give us relief. {{Link}}",
+    "please check out this order {{Order Number}}. There is no reason for delaying. No explanation from customer service. Spent almost a week after delivery due.",
+    "2 hours delivery #amazeballs {{Link}}",
+    "Dear , It’s cool you want to use your own proprietary delivery, but you need to be at least as reliable as UPS. Every package you guys deliver is at least a day late. hasn’t missed one yet.",
+    "how do I purchase a gift card for audio books?",
+    "the status of amazon orders are not being updated..will customers be given an exact status of our packages..because checking the status on my account has not updated for quite some time",
+    "Expecting delivery. Van drove up, chap rummaged for 10minutes then drove off. Small item..wondering if he’s lost it 🤔#StillWaiting",
+    ", I had ordered a product on the 21st of November. The courier guy has not yet delivered my product. I need help .",
+    "Yo really has the best customer service",
+    "hey please cancel this order a arrange a refund ordered by mistake Order# {{Order Number}}",
+    "delivery at its finest. {{Link}}",
+    "I have return my package to amazon yesterday bt still i didt get any confirmation tracking id {{Phone Number}}",
+    "how long does it take to get a refund after a cancelled order?",
+    "hey! it seems im having some issues login in, any help would be appreciated.",
+    "Hi, I just noticed a transaction on my Credit Card for €10.59. I have no order recently amounting to this amount. How can I find out what this was for?",
+    "Good job and whoever else delivers their parcels. This is how my package was ‘delivered’ with important contents inside. {{Link}}",
+    "Can y'all hurry up and ship my speakers 😞",
+    "how to use the offer of 80% discount on ebook? Have purchased ₹9798 offer... {{Link}}",
+    "hi I'm waiting for a parcel to be delivered but it said I've received it but I haven't pls send me the link to who I need to chat with about this!",
+    "Not sure what time you have but it's 8:00 and no delivery, which was guaranteed.",
+    "You SAY you delivered my package, #Amazon, yet I do not SEE a package, and I’ve been outside for an hour. {{Link}}",
+    "2 failed delivery attempts before the office closes. I suspect the driver wanted an early night twice! Please could you help resolve this?",
+    "How is Amazon Logistics so consistently unreliable? 2 day shipping my arse.",
+    "Sir this is to inform you regarding my order in INDIA that has damaged received in my concern address, very poor services. ORDER # {{Order Number}} I want to replace my product otherwise you refund updated product amount 1870.",
+    "Have all of my 1 day delivery options been bumped to Monday delivery because of Black Friday?"
+  ],
+  "sample_checked": [
+    "where is my parcel!!!",
+    "says my order has been delivered but either didn’t deliver it yet or it was taken off the porch. #ugh #sofrustrated",
+    "hi I need a product urgently on same-day delivery but the option is not showing, how do I get it?",
+    "Hey you can't even cancel Prime? Pay first and they cancel? Really? -Come on. I know a couple of good process management engineers that can sort you out. {{Link}}",
+    "is there any reason you've suddenly started to preauth all transactions and then process the charge in a separate transaction?? This is causing havoc on my prepaid card because you're holding funds instead of just doing one else transaction.",
+    "Why does sell fake Maybelline products and even after many complaints, refuse to remove it and suspend the seller?",
+    "Hey my order was suppose to be here by now, and it’s not. Any idea what the hold up is? {{Link}}",
+    "Love when gives free shipping for $8 !! {{Link}}",
+    "if y'all don't refund me my money, I will be pursuing legal actions against y'all!",
+    "Estar esperando un paquete de y de repente recibir un sms diciendo que han estado en casa. Cuatro personas y ninguno escuchamos el timbre? Decepcionada",
+    "What is going on with Pearl Jam latest vinyl releases Riot Act & Binaural?. Ordered in September. Still not shipped.",
+    "Delivery driver refusing to follow \"safe place\" message, Hasn't been a problem for the hundreds of other amazon items i've had delivered, kinda defeats the point of having a message (⊙_☉)",
+    "Yet another package undelivered, despite me being in the house. Is \"no attempt at all\" a decent reason for failure?",
+    "Hey , I can't open my account on another computer.m because the verification code is too long to be send. What can I do?",
+    "Literally EVERY time I actually need prime’s guaranteed delivery feature, a delay occurs. It’s uncanny. So much for all the studying I was going to get done today. 😑 {{Link}}",
+    "it's 18:14 in the evening and my product is out for delivery since morning.... It's urgent....Waiting for the product since few days already..Will I get it today????",
+    "My name is neejamudin ansari and I place a Order in amazon before I add money in amazon pay balance than I place a Order but Order is place and some time Order is not show I call customer care of amazon that tell me account in hold so please why my account in hold",
+    "I love when Amazon say that they have delivered something when you see the van drive up next to your house and then drive up without actually delivering anything 👌",
+    "Amazon order didn’t get delivered yet and the mail carrier didn’t take my package even though I scheduled a pick-up. 🤨",
+    ". how do I go about contacting you for a packaged that was never delivered? I got the notification on Sunday that is was delivered, but never was waited for today incase it was with another delivery got today.",
+    "Let down again by Prime. This is an advertised and charged service, maybe the should investigate their delivery claims",
+    "Another delivery fail by - need to learn from #JohnLewis",
+    "I received my order but part of it is missing but my account say it's delivered. Box was partly open. Parcel left in flower Box!!! Who do I contact? #xmaspresent",
+    "- so prime deliveries are taking 3 days. Only explanation is you're busy ? Do we get a refund then for our monthly fee ?",
+    "Why if I order something on 'One Day Delivery' does it say I will get it on Wednesday? We're currently on Sunday?! Confused 🤷🏼‍♀️"
+  ]
+}

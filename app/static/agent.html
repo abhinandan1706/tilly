@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent inbox · Support Reply Assistant</title>
+<meta name="description" content="Customer questions the AI handed to a person: approve or edit the suggested reply, or take over the chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  /* Three panes: the queue, the conversation, why it came. Each pane scrolls on its own. */
+  .main { display: flex; flex-direction: column; height: 100vh; min-height: 40rem; padding-bottom: 1.25rem; }
+  .page-head { margin-bottom: 1.1rem; }
+  .inbox { flex: 1; min-height: 0; display: grid; gap: 1rem; grid-template-columns: 19rem minmax(0, 1fr) 18rem; }
+  .pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .scroll { overflow-y: auto; overscroll-behavior: contain; }
+
+  /* Queue */
+  .queue-head { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 1.15rem .6rem; }
+  .queue-head h2 { font-size: 1.15rem; }
+  .queue { padding: 0 .6rem .8rem; display: flex; flex-direction: column; gap: .2rem; }
+  .group { font-size: .85rem; font-weight: 500; color: var(--muted); padding: .8rem .55rem .35rem; }
+  .q { display: flex; gap: .75rem; align-items: flex-start; width: 100%; text-align: left; border: 0; background: transparent; border-radius: var(--r-md);
+       padding: .75rem .65rem; color: var(--ink); transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease); }
+  .q:active { transform: scale(.985); }
+  .q[aria-current="true"] { background: var(--inset); box-shadow: inset 0 0 0 1px var(--line); }
+  .q .av { width: 2.3rem; height: 2.3rem; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); }
+  .q .av.urgent { background: var(--bad-soft); color: var(--bad); }
+  .q .av.live { background: var(--accent-soft); color: var(--accent-text); }
+  .q .av svg { width: 1.1rem; height: 1.1rem; }
+  .q .body { min-width: 0; flex: 1; }
+  .q .text { font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .q .meta { display: block; margin-top: .3rem; font-size: .85rem; color: var(--muted); line-height: 1.4; }
+  .q .meta > span + span { margin-left: .3rem; }
+  .q .meta .wait { color: var(--bad); font-weight: 500; }
+  .q .meta .new { color: var(--accent-text); font-weight: 500; }
+  @media (hover: hover) and (pointer: fine) { .q:hover:not([aria-current="true"]) { background: var(--inset); } }
+
+  /* Conversation */
+  .convo-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 1px solid var(--line-soft); }
+  .convo-head h2 { font-size: 1.15rem; }
+  .convo-head p { margin: .1rem 0 0; color: var(--muted); font-size: .9rem; }
+  .thread { flex: 1; padding: 1.3rem; }
+  .composer { border-top: 1px solid var(--line-soft); padding: 1rem 1.3rem 1.2rem; }
+  .composer-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .55rem; }
+  .composer-head b { font-weight: 500; }
+  .composer-head span { color: var(--muted); font-size: .9rem; }
+  .composer textarea { min-height: 7.5rem; max-height: 40vh; resize: vertical; display: block; }
+  .writing { display: flex; align-items: center; gap: .6rem; color: var(--ink-2); font-size: .95rem; margin-bottom: .55rem; }
+  .actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin-top: .8rem; }
+  .actions .push { margin-left: auto; }
+  .actions .push + .push { margin-left: 0; }
+  .err { color: var(--bad); font-size: .92rem; margin-top: .5rem; }
+  .err:empty { display: none; }
+  details { margin-top: .6rem; }
+  summary { cursor: pointer; color: var(--accent-text); font-weight: 500; font-size: .92rem; width: fit-content; }
+  details p { white-space: pre-wrap; background: var(--inset); border-radius: var(--r-md); padding: .8rem 1rem; margin: .5rem 0 0; color: var(--ink-2); font-size: .95rem; }
+
+  /* Why it came */
+  .details { padding: 1.2rem 1.25rem; }
+  .details h3 { font-size: 1.05rem; margin-bottom: .6rem; }
+  .facts { display: grid; gap: .75rem; margin: 0 0 1.4rem; }
+  .facts div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 500; text-align: right; }
+  .why { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: .5rem; }
+  .why li { border-radius: var(--r-md); padding: .65rem .8rem; background: var(--warn-soft); color: var(--warn); font-size: .95rem; line-height: 1.4; }
+  .why li.urgent { background: var(--bad-soft); color: var(--bad); }
+  .help { color: var(--ink-2); font-size: .95rem; margin: 0; }
+  .help + .help { margin-top: .6rem; }
+
+  @media (max-width: 1599px) {
+    .main { height: auto; }
+    .inbox { grid-template-columns: 18rem minmax(0, 1fr); }
+    .convo { height: 78vh; min-height: 34rem; }
+    .details-pane { grid-column: 2; }
+    .queue-pane { grid-row: span 2; align-self: start; max-height: 78vh; }
+  }
+  @media (max-width: 899px) {
+    .inbox { grid-template-columns: minmax(0, 1fr); }
+    .details-pane, .queue-pane { grid-column: auto; grid-row: auto; }
+    .queue-pane { max-height: 22rem; }
+    .actions .btn { flex: 1 1 auto; }
+    .actions .push { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>Support Reply</b><small>Assistant</small></span></a>
+    <nav class="nav">
+      <a href="/agent" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Inbox<span class="count num" id="tab-count" hidden></span></a>
+      <a href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Dashboard</a>
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/></svg>Test chat</a>
+      <a href="/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Customer chat<span class="ext" aria-label="opens in a new tab">↗</span></a>
+    </nav>
+    <div class="grow"></div>
+    <div class="ai-status" id="ai-status"><i></i><div><b>Checking the AI</b><span>One moment</span></div></div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <div>
+        <h1>Inbox</h1>
+        <p>Questions the AI handed to a person. Approve or edit its suggested reply, or take over the chat.</p>
+      </div>
+      <span class="live" id="live"><i></i><span id="updated">Connecting</span></span>
+    </div>
+
+    <div class="inbox">
+      <section class="panel pane queue-pane" aria-label="Waiting questions">
+        <div class="queue-head"><h2>Waiting</h2><span class="muted num" id="count"></span></div>
+        <div class="queue scroll" id="queue"></div>
+      </section>
+
+      <section class="panel pane convo" aria-label="Conversation">
+        <div class="empty" id="empty" style="margin:auto"><b>All caught up</b>New questions appear here by themselves.</div>
+        <div class="pane" id="convo" hidden style="flex:1">
+          <div class="convo-head">
+            <div><h2 id="c-title">Customer</h2><p id="c-sub"></p></div>
+            <span class="pill" id="c-pill"></span>
+          </div>
+          <div class="thread scroll" id="thread" aria-live="polite"></div>
+          <div class="composer">
+            <div class="composer-head"><b id="k-label">Suggested reply</b><span id="k-by"></span></div>
+            <div class="writing" id="k-writing" hidden><span class="spin" aria-hidden="true"></span>The AI is writing a suggestion. You can also write your own.</div>
+            <textarea class="field" id="text" aria-labelledby="k-label"></textarea>
+            <details id="k-rejected" hidden><summary>The AI's reply that failed the fact check</summary><p id="k-ai"></p></details>
+            <div class="err" id="err" role="alert"></div>
+            <div class="actions">
+              <button class="btn" id="takeover" type="button">Take over chat</button>
+              <button class="btn" id="handback" type="button" hidden>Hand back to AI</button>
+              <button class="btn push" id="edit" type="button">Edit</button>
+              <button class="btn push" id="use" type="button" hidden>Use the AI's suggestion</button>
+              <button class="btn btn--primary push" id="send" type="button">Approve and send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel pane details-pane" aria-label="About this conversation">
+        <div class="details scroll" id="details"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const POLL_MS = 3000;
+const $ = (id) => document.getElementById(id);
+const EM_DASH = new RegExp(String.fromCharCode(8212), "g");
+const clean = (s) => String(s ?? "").replace(EM_DASH, ", ");
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = clean(text); return n; }
+function ago(s) { if (s < 45) return "just now"; if (s < 3600) return Math.round(s / 60) + " min"; if (s < 86400) return Math.round(s / 3600) + " h"; return Math.round(s / 86400) + " d"; }
+const agoText = (s) => { const a = ago(s); return a === "just now" ? a : a + " ago"; };
+const since = (iso) => Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON = { person: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+               alert: svg('<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>'),
+               chat: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>') };
+const WHO = { customer: "Customer", ai: "AI assistant", agent: "Agent", wait: "Sent automatically" };
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+const SEND_KEY = isMac ? "⌘↵" : "Ctrl+↵";
+
+/* selected: "q:<id>" (a question) or "c:<conversation>" (a live chat) */
+let items = [], chats = [], selected = null, editing = false, lastOk = 0, rendered = { key: null, conv: null, count: 0 };
+const keyQ = (i) => "q:" + i.id, keyC = (c) => "c:" + c.conversation;
+const curQ = () => items.find((i) => keyQ(i) === selected);
+const curC = () => chats.find((c) => keyC(c) === selected);
+const customerName = (t) => (t || "").replace(/\{\{Customer Name\}\}/g, "there");
+
+/* ---------- Queue ---------- */
+function queueItem(key, avCls, icon, text, meta) {
+  const b = el("button", "q"); b.type = "button"; b.setAttribute("aria-current", String(key === selected));
+  const av = el("span", "av " + avCls); av.innerHTML = icon;
+  const body = el("span", "body"); body.append(el("span", "text", text));
+  const m = el("span", "meta"); meta.forEach((x) => m.append(x)); body.append(m);
+  b.append(av, body); b.onclick = () => select(key);
+  return b;
+}
+function renderQueue() {
+  const box = $("queue");
+  const total = items.length + chats.filter((c) => c.unanswered).length;
+  $("count").textContent = total ? total + " waiting" : "";
+  const tc = $("tab-count"); tc.hidden = !total; tc.textContent = total;
+  document.title = (total ? "(" + total + ") " : "") + "Agent inbox · Support Reply Assistant";
+  const key = JSON.stringify([selected, items.map((i) => [i.id, ago(i.waited_seconds), i.writing]),
+    chats.map((c) => [c.conversation, c.last, c.unanswered, c.waited_seconds == null ? null : ago(c.waited_seconds)])]);
+  if (box.dataset.key === key) return;   // unchanged: hover and focus stay put
+  box.dataset.key = key; box.replaceChildren();
+  if (!items.length && !chats.length) { const e = el("div", "empty"); e.append(el("b", null, "Nothing waiting"), "New questions appear here by themselves."); box.append(e); return; }
+  if (chats.length) {
+    box.append(el("div", "group", "Your live chats"));
+    chats.forEach((c) => box.append(queueItem(keyC(c), "live", ICON.chat, c.last, c.unanswered
+      ? [el("span", "new", c.unanswered + " new"), el("span", null, "· waiting " + ago(c.waited_seconds))]
+      : [el("span", null, "You replied · joined " + agoText(since(c.since)))])));
+  }
+  if (items.length) {
+    box.append(el("div", "group", chats.length ? "Questions" : "Urgent first, then oldest"));
+    items.forEach((it) => box.append(queueItem(keyQ(it), it.urgent ? "urgent" : "", it.urgent ? ICON.alert : ICON.person, it.ticket,
+      [...(it.urgent ? [el("span", "wait", "Urgent ·")] : []), el("span", "wait", ago(it.waited_seconds)), el("span", null, "· " + it.reason)])));
+  }
+}
+
+function select(key) {
+  if (selected === key) return;
+  selected = key; editing = false; $("err").textContent = "";
+  renderQueue(); renderDetail(true);
+}
+
+/* ---------- Conversation ---------- */
+function renderThread(entries, convKey) {
+  const box = $("thread");
+  const key = convKey + JSON.stringify(entries);
+  if (rendered.key === key) return;
+  const before = rendered.conv === convKey ? rendered.count : entries.length;   // only messages that just arrived ease in
+  rendered = { key, conv: convKey, count: entries.length };
+  box.replaceChildren();
+  entries.forEach((m, i) => {
+    let n;
+    if (m.type === "note") n = el("div", "note", m.text);
+    else { n = el("div", "msg " + m.type + (m.current ? " current" : "")); n.append(el("small", null, m.current ? "Customer · waiting for you" : WHO[m.type] || ""), clean(m.text)); }
+    if (i >= before) n.classList.add("enter");
+    box.append(n);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderDetail(fresh) {
+  const q = curQ(), c = curC();
+  $("empty").hidden = !!(q || c); $("convo").hidden = !(q || c);
+  if (q) renderQuestion(q, fresh); else if (c) renderLive(c, fresh); else $("details").replaceChildren();
+}
+
+function facts(rows) {
+  const dl = el("dl", "facts");
+  rows.forEach(([k, v]) => { const r = el("div"); r.append(el("dt", null, k), el("dd", null, v)); dl.append(r); });
+  return dl;
+}
+
+function renderQuestion(it, fresh) {
+  $("handback").hidden = true; $("use").hidden = true;
+  $("c-title").textContent = "Customer question";
+  $("c-sub").textContent = "Waiting " + ago(it.waited_seconds) + " · " + it.reason;
+  const pill = $("c-pill"); pill.className = "pill " + (it.urgent ? "urgent" : "agent"); pill.textContent = it.urgent ? "Urgent" : "Needs an agent";
+  renderThread([...it.earlier, { type: "customer", text: it.ticket, current: true }], "q:" + it.id);
+
+  $("k-label").textContent = "Suggested reply";
+  $("k-by").textContent = it.suggestion ? (it.suggestion_by || "") : it.writing ? "" : "No suggestion for this one. Write the reply yourself.";
+  $("k-writing").hidden = !it.writing;
+  $("k-rejected").hidden = !it.ai_text; $("k-ai").textContent = it.ai_text || "";
+  const box = $("text"), tag = it.id + ":" + (it.suggestion || "");
+  if (fresh || (!editing && box.dataset.for !== tag)) { box.value = customerName(it.suggestion || ""); box.dataset.for = tag; }
+  const has = !!it.suggestion;
+  box.readOnly = has && !editing;
+  box.placeholder = "Write the reply to the customer";
+  $("edit").hidden = !has || editing;
+  $("takeover").hidden = !it.conversation;
+  $("send").replaceChildren(has && !editing ? "Approve and send" : "Send reply", el("span", "kbd", SEND_KEY));
+
+  const d = $("details"); d.replaceChildren();
+  d.append(el("h3", null, "Why it came to you"));
+  const ul = el("ul", "why"); it.why.forEach((w) => ul.append(el("li", it.urgent && /emergency/i.test(w) ? "urgent" : "", w))); d.append(ul);
+  d.append(facts([["Waiting", ago(it.waited_seconds)], ["Reason", it.reason], ["Suggestion", it.suggestion ? "Ready" : it.writing ? "Being written" : "None"]]));
+  d.append(el("h3", null, "What you can do"));
+  d.append(el("p", "help", has ? "Approve and send the suggestion as it is, or edit it first. The customer sees your reply in their chat within a few seconds."
+                                : "Write the reply yourself. The customer sees it in their chat within a few seconds."));
+  if (it.conversation) d.append(el("p", "help", "Take over the chat to talk to the customer directly. The AI stops answering them until you hand it back."));
+}
+
+function renderLive(c, fresh) {
+  $("takeover").hidden = true; $("edit").hidden = true; $("handback").hidden = false;
+  $("c-title").textContent = "Live chat";
+  $("c-sub").textContent = "You joined " + agoText(since(c.since)) + (c.unanswered ? " · " + c.unanswered + " waiting for you" : " · nothing waiting");
+  const pill = $("c-pill"); pill.className = "pill ai"; pill.textContent = "You are in this chat";
+  renderThread(c.timeline, "c:" + c.conversation);
+
+  $("k-label").textContent = "Message to the customer";
+  $("k-by").textContent = "Enter sends · Shift+Enter adds a line";
+  $("k-writing").hidden = true; $("k-rejected").hidden = true;
+  const box = $("text");
+  if (fresh) { box.value = ""; box.dataset.for = ""; }
+  box.readOnly = false; box.placeholder = "Write to the customer";
+  $("use").hidden = !c.suggestion;
+  $("send").replaceChildren("Send", el("span", "kbd", "↵"));
+
+  const d = $("details"); d.replaceChildren();
+  d.append(el("h3", null, "This chat"));
+  d.append(facts([["You joined", agoText(since(c.since))], ["Waiting for you", c.unanswered ? c.unanswered + (c.unanswered > 1 ? " messages" : " message") : "Nothing"],
+                  ["AI", "Paused while you are here"]]));
+  d.append(el("h3", null, "How it works"));
+  d.append(el("p", "help", "The customer sees that a support agent joined. Their new messages come straight to you, and each message you send answers everything they were waiting on."));
+  d.append(el("p", "help", "Hand back to AI when you are done. Anything still unanswered goes back to the inbox."));
+}
+
+/* ---------- Actions ---------- */
+async function post(url, body) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  if (res.status === 409) throw new Error((await res.json()).detail || "Someone else already did this.");
+  if (!res.ok) throw new Error("That didn't go through (code " + res.status + "). Try again.");
+  return res.json();
+}
+const busy = (on) => ["send", "edit", "takeover", "handback", "use"].forEach((id) => $(id).disabled = on);
+
+$("edit").onclick = () => { editing = true; renderDetail(false); const t = $("text"); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+$("text").addEventListener("input", () => { if (curQ() && !editing) { editing = true; renderDetail(false); } });
+$("text").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  if (curC() && !e.shiftKey) { e.preventDefault(); send(); }                   // live chat: Enter sends
+  else if (curQ() && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } // a reply: Ctrl/Cmd+Enter
+});
+$("send").onclick = () => send();
+
+async function send() {
+  const text = $("text").value.trim();
+  if (!text) { $("err").textContent = "Write a reply first."; $("text").focus(); return; }
+  $("err").textContent = ""; busy(true);
+  try {
+    const q = curQ(), c = curC();
+    if (q) {
+      await post("/agent/" + q.id + "/send", { text });
+      toast("Sent. The customer sees it in their chat now.");
+      selected = null; editing = false; await load();
+    } else if (c) {
+      const fresh = await post("/agent/chats/" + encodeURIComponent(c.conversation) + "/send", { text });
+      chats = chats.map((x) => x.conversation === fresh.conversation ? fresh : x);
+      $("text").value = ""; renderQueue(); renderDetail(false); $("text").focus();
+    }
+  } catch (e) { $("err").textContent = e.message; await load(); }
+  finally { busy(false); }
+}
+
+$("takeover").onclick = async () => {
+  const it = curQ(); if (!it || !it.conversation) return;
+  busy(true);
+  try {
+    await post("/agent/chats/" + encodeURIComponent(it.conversation) + "/take-over");
+    toast("You joined the chat. The customer can see a person is here.");
+    await load(); select("c:" + it.conversation); $("text").focus();
+  } catch (e) { $("err").textContent = e.message; }
+  finally { busy(false); }
+};
+$("handback").onclick = async () => {
+  const c = curC(); if (!c) return;
+  busy(true);
+  try {
+    await post("/agent/chats/" + encodeURIComponent(c.conversation) + "/hand-back");
+    toast(c.unanswered ? "Handed back. Its unanswered messages are back in the inbox." : "Handed back. The AI answers this customer again.");
+    selected = null; await load();
+  } catch (e) { $("err").textContent = e.message; await load(); }
+  finally { busy(false); }
+};
+$("use").onclick = () => { const c = curC(); if (c && c.suggestion) { const t = $("text"); t.value = c.suggestion; t.focus(); } };
+
+function toast(t) { const n = $("toast"); n.textContent = t; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => n.hidden = true, 3200); }
+
+/* ---------- Data ---------- */
+async function load() {
+  try {
+    const res = await fetch("/agent/queue");
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    items = data.waiting; chats = data.live || []; lastOk = Date.now();
+    if (selected != null && !curQ() && !curC()) { selected = null; editing = false; }
+    if (selected == null && (chats.length || items.length)) {
+      const busyChat = chats.find((c) => c.unanswered);   // a customer waiting in a live chat comes first
+      selected = busyChat ? keyC(busyChat) : items.length ? keyQ(items[0]) : keyC(chats[0]);
+      renderQueue(); renderDetail(true);
+    } else { renderQueue(); renderDetail(false); }
+  } catch (e) { $("live").classList.add("off"); $("updated").textContent = "Can't reach the app"; }
+}
+function tick() {
+  if (!lastOk) return;
+  const s = Math.round((Date.now() - lastOk) / 1000);
+  $("live").classList.toggle("off", s > 15);
+  $("updated").textContent = s > 15 ? "Can't reach the app" : s < 2 ? "Live, updated now" : "Live, updated " + s + " s ago";
+}
+async function aiStatus() {
+  try {
+    const s = await (await fetch("/shop/status")).json();
+    const box = $("ai-status"); box.className = "ai-status " + (s.local_ai_connected ? "on" : "off");
+    box.querySelector("b").textContent = s.local_ai_connected ? s.model : "AI not connected";
+    box.querySelector("span").textContent = s.local_ai_connected ? "Connected, writing replies" : "Messages go to agents with the policy text";
+    box.title = s.note || "";
+  } catch (e) { /* the status box is a nicety */ }
+}
+load(); aiStatus();
+setInterval(() => { if (!document.hidden) load(); }, POLL_MS);
+setInterval(() => { if (!document.hidden) aiStatus(); }, 20000);
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

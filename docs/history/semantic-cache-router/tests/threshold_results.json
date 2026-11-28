@@ -1,0 +1,49 @@
+{
+  "backend": "all-MiniLM-L6-v2 via ONNX (onnxruntime, mean pooling)",
+  "n_faqs": 60,
+  "n_cacheable": 49,
+  "n_positive_pairs": 98,
+  "n_negative_pairs": 360,
+  "positive_sim": {
+    "mean": 0.7369,
+    "min": 0.2637,
+    "median": 0.7536
+  },
+  "negative_sim": {
+    "mean": 0.1795,
+    "max": 0.7798,
+    "p99": 0.5
+  },
+  "thresholds": {
+    "0.7": {
+      "paraphrase_recall": 0.602,
+      "false_positive_rate": 0.0028
+    },
+    "0.75": {
+      "paraphrase_recall": 0.5,
+      "false_positive_rate": 0.0028
+    },
+    "0.8": {
+      "paraphrase_recall": 0.4694,
+      "false_positive_rate": 0.0
+    },
+    "0.88": {
+      "paraphrase_recall": 0.1531,
+      "false_positive_rate": 0.0
+    },
+    "0.92": {
+      "paraphrase_recall": 0.051,
+      "false_positive_rate": 0.0
+    },
+    "0.95": {
+      "paraphrase_recall": 0.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "best_f1_threshold": {
+    "threshold": 0.52,
+    "f1": 0.9641,
+    "precision": 0.9691,
+    "recall": 0.9592
+  }
+}

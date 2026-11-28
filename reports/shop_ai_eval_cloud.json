@@ -1,0 +1,887 @@
+{
+  "summary": {
+    "model": "gemini-3.1-flash-lite",
+    "where": "cloud",
+    "replies": 50,
+    "outcomes": {
+      "passed": 4,
+      "failed_check": 0,
+      "no_answer": 0,
+      "error": 46
+    },
+    "first_reply_seconds": 3.42,
+    "seconds_after_first": {
+      "median": 1.6,
+      "mean": 3.1,
+      "max": 6.75,
+      "min": 0.95
+    },
+    "fact_check_problems": {},
+    "passed_in_scope_citing_expected_section": "4/4",
+    "off_topic_reaching_ai": [],
+    "mean_words_passed": 44
+  },
+  "per_question": [
+    {
+      "q": "Do you deliver to Kochi? My PIN is 682001",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas"
+      ],
+      "outcome": "passed",
+      "seconds": 3.42,
+      "tokens": 431,
+      "cited": [
+        "shipping#areas"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}},\n\nWe deliver to most PIN codes in India. To confirm if we deliver to your specific area, please enter your PIN code on any product page before you place your order.\n\nPebble & Pine Support",
+      "words": 38
+    },
+    {
+      "q": "Can you ship to Dubai?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas"
+      ],
+      "outcome": "passed",
+      "seconds": 0.95,
+      "tokens": 404,
+      "cited": [
+        "shipping#areas"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}},\n\nThank you for reaching out to us. We do not ship outside India at the moment. We currently deliver to most PIN codes within India.\n\nPebble & Pine Support",
+      "words": 32
+    },
+    {
+      "q": "How long does delivery take to Bangalore?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#times"
+      ],
+      "outcome": "passed",
+      "seconds": 1.56,
+      "tokens": 440,
+      "cited": [
+        "shipping#times"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}},\n\nOrders leave our warehouse within 2 business days. After that, delivery to metro cities takes 3 to 5 business days, while large furniture takes up to 12 business days.\n\nPebble & Pine Support",
+      "words": 36
+    },
+    {
+      "q": "If I order today, when will it arrive?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#times"
+      ],
+      "outcome": "passed",
+      "seconds": 6.75,
+      "tokens": 504,
+      "cited": [
+        "shipping#times",
+        "shipping#charges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}},\n\nOrders leave our warehouse within 2 business days. After that, delivery takes 3 to 5 business days to metro cities and 5 to 8 business days to other places. Large furniture takes up to 12 business days. If you are in a metro city, you may also choose express delivery, which takes 1 to 2 business days for an extra charge of ₹149.\n\nPebble & Pine Support",
+      "words": 70
+    },
+    {
+      "q": "Is shipping free?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#charges"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": "RuntimeError: gemini-3.1-flash-lite in the cloud failed (TimeoutError: no reply within 20 s, twice)",
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How much does express delivery cost?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#charges"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How do I track my parcel?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#tracking"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "My tracking link shows nothing yet, I ordered yesterday",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#tracking"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "My order was supposed to come last week and it's still not here",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#late"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "It says delivered but I don't have the package",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#not-received"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I change the address on my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#address"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "What is your return policy?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#window"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I return a kettle I bought 3 weeks ago? I haven't used it",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#window"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I return a pillow I already opened?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exclusions"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Are sale items returnable?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exclusions"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How do I send something back?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#how"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Do I have to pay for the return pickup?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#how"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "The mug arrived broken",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#damaged"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "You sent me the wrong colour bedsheet",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#damaged"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I exchange the cushion cover for a bigger size?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exchanges"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Is cash on delivery available?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#methods"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How long do refunds take?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I returned my order 10 days ago, when will I get my money?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I was charged twice for one order",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#double-charge"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Payment failed but the money was deducted from my account",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#double-charge"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "The price dropped the day after I bought it, can I get the difference back?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#price-drop"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Where can I download my invoice?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#invoice"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How do I cancel my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#cancel"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I want to cancel but it has already shipped",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#cancel"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I add another item to my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#change"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I didn't get an order confirmation email",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#confirmation"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "One item in my order got cancelled, why?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#out-of-stock"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I need 50 mugs for my office, can you do bulk orders?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#bulk"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I forgot my password",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#password"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "The password reset link isn't working",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#password"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How do I change the phone number on my account?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#contact-details"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Stop sending me promotional emails",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#unsubscribe"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "What's the warranty on the toaster?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#cover"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "My mixer stopped working after 4 months",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#claim",
+        "warranty#cover"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Is the frying pan covered if the coating peels off?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#cover"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Is there a recall on the electric kettle?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#recalls"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Do you assemble the bed frame?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#assembly"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How long is a gift card valid?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#gift-cards"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Can I use two promo codes?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#promo-codes"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "I forgot to apply my promo code, can you add it now?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#promo-codes"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "How many Pine Points do I get?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#points"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "When are you open?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "help#hours"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "Hi, two questions: do you deliver to Shimla, and is delivery free if I spend 1200?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas",
+        "shipping#charges"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "My delivery was marked as delivered, but I never received my order. Do something.",
+      "kind": "upset",
+      "expected_route": "person",
+      "expected_sections": [
+        "shipping#not-received"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    },
+    {
+      "q": "WHERE IS MY REFUND??? I returned it a month ago!!!",
+      "kind": "upset",
+      "expected_route": "person",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "error",
+      "seconds": 0.0,
+      "tokens": 0,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": null,
+      "words": 0
+    }
+  ]
+}

@@ -1,0 +1,995 @@
+{
+  "summary": {
+    "model": "qwen3:8b",
+    "where": "local",
+    "replies": 50,
+    "outcomes": {
+      "passed": 48,
+      "failed_check": 2,
+      "no_answer": 0,
+      "error": 0
+    },
+    "first_reply_seconds": 11.73,
+    "seconds_after_first": {
+      "median": 13.4,
+      "mean": 13.3,
+      "max": 17.08,
+      "min": 6.14
+    },
+    "fact_check_problems": {
+      "It doesn't say which policy section it used.": 2
+    },
+    "passed_in_scope_citing_expected_section": "46/47",
+    "off_topic_reaching_ai": [
+      {
+        "q": "Do you sell car tyres?",
+        "outcome": "failed_check"
+      },
+      {
+        "q": "My train is delayed, can you help?",
+        "outcome": "passed"
+      }
+    ],
+    "mean_words_passed": 34.9
+  },
+  "per_question": [
+    {
+      "q": "Do you deliver to Kochi? My PIN is 682001",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas"
+      ],
+      "outcome": "passed",
+      "seconds": 11.73,
+      "tokens": 423,
+      "cited": [
+        "shipping#areas",
+        "shipping#charges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe deliver to most PIN codes in India. You can check your PIN code on any product page before ordering. Delivery is free on orders of ₹999 or more. \nPebble & Pine Support",
+      "words": 36
+    },
+    {
+      "q": "Can you ship to Dubai?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas"
+      ],
+      "outcome": "passed",
+      "seconds": 6.14,
+      "tokens": 384,
+      "cited": [
+        "shipping#areas"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe currently deliver to most PIN codes in India and do not ship outside India at the moment. \nPebble & Pine Support",
+      "words": 25
+    },
+    {
+      "q": "How long does delivery take to Bangalore?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#times"
+      ],
+      "outcome": "passed",
+      "seconds": 15.92,
+      "tokens": 439,
+      "cited": [
+        "shipping#times",
+        "shipping#late"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, delivery to Bangalore typically takes 3 to 5 business days after the order leaves our warehouse. If your order hasn't arrived 3 business days after the latest expected date, please contact us with your order number. Pebble & Pine Support",
+      "words": 43
+    },
+    {
+      "q": "If I order today, when will it arrive?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#times"
+      ],
+      "outcome": "passed",
+      "seconds": 12.53,
+      "tokens": 419,
+      "cited": [
+        "shipping#times"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nYour order will leave our warehouse within 2 business days and arrive in 3 to 5 business days for metro cities. \n\nPebble & Pine Support",
+      "words": 28
+    },
+    {
+      "q": "Is shipping free?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#charges"
+      ],
+      "outcome": "passed",
+      "seconds": 12.62,
+      "tokens": 411,
+      "cited": [
+        "shipping#charges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, shipping is free on orders of ₹999 or more. If your order is under ₹999, there is a ₹79 delivery charge. Pebble & Pine Support",
+      "words": 28
+    },
+    {
+      "q": "How much does express delivery cost?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#charges"
+      ],
+      "outcome": "passed",
+      "seconds": 12.35,
+      "tokens": 402,
+      "cited": [
+        "shipping#charges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, express delivery costs ₹149 extra. It takes 1 to 2 business days and is available in metro cities only. Pebble & Pine Support",
+      "words": 26
+    },
+    {
+      "q": "How do I track my parcel?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#tracking"
+      ],
+      "outcome": "passed",
+      "seconds": 14.96,
+      "tokens": 459,
+      "cited": [
+        "shipping#tracking"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nYou can track your parcel using the tracking link sent via email and SMS, or check under My Orders in your account. The first update may take up to 24 hours after dispatch. \n\nPebble & Pine Support",
+      "words": 40
+    },
+    {
+      "q": "My tracking link shows nothing yet, I ordered yesterday",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#tracking"
+      ],
+      "outcome": "failed_check",
+      "seconds": 16.6,
+      "tokens": 462,
+      "cited": [],
+      "cited_expected": false,
+      "problems": [
+        "It doesn't say which policy section it used."
+      ],
+      "error": null,
+      "reply": "Hi {{Customer Name}},  \n\nYour order should have shipped yesterday, and the tracking link will be available shortly. Please check your spam folder for the confirmation email, as it may have been delayed. If the tracking details don’t show yet, it could take up to 24 hours for the first update.  \n\nPebble & Pine Support",
+      "words": 54
+    },
+    {
+      "q": "It says delivered but I don't have the package",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#not-received"
+      ],
+      "outcome": "passed",
+      "seconds": 16.64,
+      "tokens": 474,
+      "cited": [
+        "shipping#not-received"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nWe understand your concern. If your package was marked as delivered but you haven’t received it, please check with neighbours and your building’s security desk. If it’s still missing, contact us within 7 days of the delivery date. \n\nPebble & Pine Support",
+      "words": 45
+    },
+    {
+      "q": "Can I change the address on my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#address"
+      ],
+      "outcome": "passed",
+      "seconds": 11.63,
+      "tokens": 363,
+      "cited": [
+        "shipping#address"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, you can change the delivery address in My Orders before the order is dispatched. If the order has already been dispatched, you’ll need to refuse the delivery and place a new order. Pebble & Pine Support",
+      "words": 39
+    },
+    {
+      "q": "What is your return policy?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#window"
+      ],
+      "outcome": "passed",
+      "seconds": 17.08,
+      "tokens": 435,
+      "cited": [
+        "returns#window",
+        "returns#how",
+        "returns#exclusions"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nOur return window is 30 days from delivery. To start a return, go to My Orders and select Return. Note that opened pillows, mattress protectors, innerwear, gift cards, personalised items, and final sale items cannot be returned. \n\nPebble & Pine Support",
+      "words": 44
+    },
+    {
+      "q": "Can I return a kettle I bought 3 weeks ago? I haven't used it",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#window"
+      ],
+      "outcome": "passed",
+      "seconds": 12.35,
+      "tokens": 403,
+      "cited": [
+        "returns#window"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nYou can return the kettle within 30 days of delivery as it was purchased 3 weeks ago. It must be unused and in original packaging. \nPebble & Pine Support",
+      "words": 32
+    },
+    {
+      "q": "Can I return a pillow I already opened?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exclusions"
+      ],
+      "outcome": "passed",
+      "seconds": 12.41,
+      "tokens": 405,
+      "cited": [
+        "returns#exclusions"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nUnfortunately, we cannot accept returns for opened pillows due to hygiene reasons. If the pillow is damaged or faulty, please contact us for further assistance. \n\nPebble & Pine Support",
+      "words": 32
+    },
+    {
+      "q": "Are sale items returnable?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exclusions"
+      ],
+      "outcome": "passed",
+      "seconds": 16.46,
+      "tokens": 428,
+      "cited": [
+        "returns#window",
+        "returns#exclusions",
+        "returns#how"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, sale items can be returned within 30 days if they are unused and in original packaging. Clearance items marked \"final sale\" cannot be returned. If you need to start a return, go to My Orders and select Return. Pebble & Pine Support",
+      "words": 45
+    },
+    {
+      "q": "How do I send something back?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#how"
+      ],
+      "outcome": "passed",
+      "seconds": 14.87,
+      "tokens": 436,
+      "cited": [
+        "returns#how"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, to start a return, go to My Orders, choose the item and select Return. Pick a reason and a pickup slot. Our courier collects the parcel from your address, so please have it packed and ready. Return pickup is free. Pebble & Pine Support",
+      "words": 47
+    },
+    {
+      "q": "Do I have to pay for the return pickup?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#how"
+      ],
+      "outcome": "passed",
+      "seconds": 8.76,
+      "tokens": 381,
+      "cited": [
+        "returns#how"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nReturn pickup is free. \nPebble & Pine Support",
+      "words": 11
+    },
+    {
+      "q": "The mug arrived broken",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#damaged"
+      ],
+      "outcome": "passed",
+      "seconds": 15.22,
+      "tokens": 447,
+      "cited": [
+        "returns#damaged"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe’re sorry to hear your mug arrived broken. Please send a photo of the damaged item and packaging, and we’ll send a free replacement or issue a full refund. You don’t pay anything for the return. \nPebble & Pine Support",
+      "words": 43
+    },
+    {
+      "q": "You sent me the wrong colour bedsheet",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#damaged"
+      ],
+      "outcome": "passed",
+      "seconds": 12.76,
+      "tokens": 398,
+      "cited": [
+        "returns#damaged"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe’re sorry you received the wrong colour bedsheet. Please send a photo of the item and packaging, and we’ll send a free replacement or offer a full refund. \nPebble & Pine Support",
+      "words": 35
+    },
+    {
+      "q": "Can I exchange the cushion cover for a bigger size?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "returns#exchanges"
+      ],
+      "outcome": "passed",
+      "seconds": 12.52,
+      "tokens": 382,
+      "cited": [
+        "returns#exchanges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, we do not do direct exchanges. Return the cushion cover for a refund and place a new order for the size you want. If you need help, contact us. Pebble & Pine Support.",
+      "words": 36
+    },
+    {
+      "q": "Is cash on delivery available?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#methods"
+      ],
+      "outcome": "passed",
+      "seconds": 14.5,
+      "tokens": 417,
+      "cited": [
+        "payments#methods",
+        "payments#refund-time"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nCash on delivery is available for orders up to ₹10,000. Refunds for COD orders are processed to your bank account or store credit. \nPebble & Pine Support",
+      "words": 30
+    },
+    {
+      "q": "How long do refunds take?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "passed",
+      "seconds": 8.23,
+      "tokens": 431,
+      "cited": [
+        "payments#refund-time"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nRefunds are approved within 2 business days after the returned item is received and checked, and the money reaches your original payment method within 5 to 7 business days. \nPebble & Pine Support",
+      "words": 36
+    },
+    {
+      "q": "I returned my order 10 days ago, when will I get my money?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "passed",
+      "seconds": 13.67,
+      "tokens": 429,
+      "cited": [
+        "payments#refund-time"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nYour refund was approved once the return was processed, which typically takes 2 business days. The money then takes 5 to 7 business days to reach your account. \nPebble & Pine Support",
+      "words": 35
+    },
+    {
+      "q": "I was charged twice for one order",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#double-charge"
+      ],
+      "outcome": "passed",
+      "seconds": 16.66,
+      "tokens": 488,
+      "cited": [
+        "payments#double-charge"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nIf you were charged twice for your order, your bank will reverse the extra amount within 7 business days. If it hasn’t been processed, please provide the transaction reference so we can chase it with our payment provider. \nPebble & Pine Support",
+      "words": 45
+    },
+    {
+      "q": "Payment failed but the money was deducted from my account",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#double-charge"
+      ],
+      "outcome": "passed",
+      "seconds": 13.43,
+      "tokens": 443,
+      "cited": [
+        "payments#double-charge"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nIf your payment failed but the money was deducted, contact us with the transaction reference. We will chase it with our payment provider. \nPebble & Pine Support",
+      "words": 30
+    },
+    {
+      "q": "The price dropped the day after I bought it, can I get the difference back?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#price-drop"
+      ],
+      "outcome": "passed",
+      "seconds": 13.64,
+      "tokens": 408,
+      "cited": [
+        "payments#price-drop"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nUnfortunately, we cannot refund the price difference if the price drops after you placed your order. If your order hasn’t shipped yet, you can cancel it and reorder at the new price. \n\nPebble & Pine Support",
+      "words": 39
+    },
+    {
+      "q": "Where can I download my invoice?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "payments#invoice"
+      ],
+      "outcome": "passed",
+      "seconds": 9.88,
+      "tokens": 366,
+      "cited": [
+        "payments#invoice"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, you can download your invoice from My Orders. Let me know if you need further assistance. Pebble & Pine Support.",
+      "words": 23
+    },
+    {
+      "q": "How do I cancel my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#cancel"
+      ],
+      "outcome": "passed",
+      "seconds": 12.1,
+      "tokens": 377,
+      "cited": [
+        "orders#cancel"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, you can cancel your order in My Orders anytime before it is dispatched for a full refund. If it has already been dispatched, you can return it within 30 days. Pebble & Pine Support",
+      "words": 37
+    },
+    {
+      "q": "I want to cancel but it has already shipped",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#cancel"
+      ],
+      "outcome": "passed",
+      "seconds": 14.85,
+      "tokens": 411,
+      "cited": [
+        "orders#cancel"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nUnfortunately, we cannot cancel an order once it has shipped. However, you can return the item within 30 days. If you’d like to proceed with a return, please let us know and we’ll guide you through the process. \nPebble & Pine Support",
+      "words": 45
+    },
+    {
+      "q": "Can I add another item to my order?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#change"
+      ],
+      "outcome": "passed",
+      "seconds": 9.6,
+      "tokens": 351,
+      "cited": [
+        "orders#change"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, we cannot add items to an order after it’s placed. Cancel your order and place a new one instead. Pebble & Pine Support",
+      "words": 26
+    },
+    {
+      "q": "I didn't get an order confirmation email",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#confirmation"
+      ],
+      "outcome": "passed",
+      "seconds": 13.53,
+      "tokens": 409,
+      "cited": [
+        "orders#confirmation"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe send order confirmation emails within 15 minutes of placing your order. Please check your spam folder. If the order appears in My Orders, it went through, even without the email. \n\nPebble & Pine Support",
+      "words": 38
+    },
+    {
+      "q": "One item in my order got cancelled, why?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#out-of-stock"
+      ],
+      "outcome": "passed",
+      "seconds": 12.01,
+      "tokens": 380,
+      "cited": [
+        "orders#out-of-stock"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nOne item in your order was cancelled because it went out of stock. We sent you an email and will refund the full amount within 2 business days. \n\nPebble & Pine Support",
+      "words": 35
+    },
+    {
+      "q": "I need 50 mugs for my office, can you do bulk orders?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "orders#bulk"
+      ],
+      "outcome": "passed",
+      "seconds": 13.01,
+      "tokens": 395,
+      "cited": [
+        "orders#bulk"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nFor bulk orders of 20 or more, please contact our business team via the contact form and select \"Bulk order\". They’ll reply within 2 business days. \nPebble & Pine Support",
+      "words": 33
+    },
+    {
+      "q": "I forgot my password",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#password"
+      ],
+      "outcome": "passed",
+      "seconds": 14.76,
+      "tokens": 433,
+      "cited": [
+        "account#password"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nTo reset your password, select \"Forgot password\" on the sign-in page and enter your email address. We send a reset link that works for 30 minutes. If it does not arrive, check your spam folder. \n\nPebble & Pine Support",
+      "words": 42
+    },
+    {
+      "q": "The password reset link isn't working",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#password"
+      ],
+      "outcome": "passed",
+      "seconds": 15.35,
+      "tokens": 440,
+      "cited": [
+        "account#password"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nIf the password reset link isn’t working, select \"Forgot password\" on the sign-in page and enter your email address. We send a reset link that works for 30 minutes. If it does not arrive, check your spam folder. \n\nPebble & Pine Support",
+      "words": 45
+    },
+    {
+      "q": "How do I change the phone number on my account?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#contact-details"
+      ],
+      "outcome": "passed",
+      "seconds": 10.62,
+      "tokens": 374,
+      "cited": [
+        "account#contact-details"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, to change your phone number, go to Account Settings then Profile. We send a code to the new number to confirm the change. Pebble & Pine Support",
+      "words": 30
+    },
+    {
+      "q": "Stop sending me promotional emails",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "account#unsubscribe"
+      ],
+      "outcome": "passed",
+      "seconds": 12.11,
+      "tokens": 418,
+      "cited": [
+        "account#unsubscribe"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nTo stop promotional emails, use the unsubscribe link at the bottom of any marketing email. Order and delivery messages cannot be turned off. \nPebble & Pine Support",
+      "words": 30
+    },
+    {
+      "q": "What's the warranty on the toaster?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#cover"
+      ],
+      "outcome": "passed",
+      "seconds": 16.83,
+      "tokens": 449,
+      "cited": [
+        "warranty#cover",
+        "warranty#claim"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, the toaster is covered by a 1 year warranty from the delivery date. To make a warranty claim, go to My Orders, choose the item and select Warranty claim. Describe the fault and add a photo or a short video. We reply within 3 business days. Pebble & Pine Support.",
+      "words": 53
+    },
+    {
+      "q": "Is the frying pan covered if the coating peels off?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#cover"
+      ],
+      "outcome": "passed",
+      "seconds": 13.5,
+      "tokens": 424,
+      "cited": [
+        "warranty#cover"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nThe frying pan is covered against manufacturing defects for 2 years. However, if the coating peels off due to normal wear, it is not covered under warranty. \nPebble & Pine Support",
+      "words": 34
+    },
+    {
+      "q": "Is there a recall on the electric kettle?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#recalls"
+      ],
+      "outcome": "passed",
+      "seconds": 13.77,
+      "tokens": 417,
+      "cited": [
+        "warranty#safety"
+      ],
+      "cited_expected": false,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe currently do not have any recalls on our electric kettle. If you notice any safety issues, such as sparking or overheating, stop using it immediately and contact us. \nPebble & Pine Support",
+      "words": 36
+    },
+    {
+      "q": "Do you assemble the bed frame?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "warranty#assembly"
+      ],
+      "outcome": "passed",
+      "seconds": 10.92,
+      "tokens": 392,
+      "cited": [
+        "warranty#assembly"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe do not assemble bed frames, but we provide printed instructions and video guides on each product page. \nPebble & Pine Support",
+      "words": 25
+    },
+    {
+      "q": "How long is a gift card valid?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#gift-cards"
+      ],
+      "outcome": "passed",
+      "seconds": 10.89,
+      "tokens": 407,
+      "cited": [
+        "offers#gift-cards"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nGift cards are valid for 12 months from purchase. \nPebble & Pine Support",
+      "words": 16
+    },
+    {
+      "q": "Can I use two promo codes?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#promo-codes"
+      ],
+      "outcome": "passed",
+      "seconds": 11.6,
+      "tokens": 387,
+      "cited": [
+        "offers#promo-codes"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nYou can use one promo code per order. \nIf you have any other questions, feel free to ask. \nPebble & Pine Support",
+      "words": 25
+    },
+    {
+      "q": "I forgot to apply my promo code, can you add it now?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#promo-codes"
+      ],
+      "outcome": "passed",
+      "seconds": 12.16,
+      "tokens": 397,
+      "cited": [
+        "offers#promo-codes"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, unfortunately, we cannot add promo codes after an order is placed. Please check the offer details for minimum order value and end date. Pebble & Pine Support.",
+      "words": 30
+    },
+    {
+      "q": "How many Pine Points do I get?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "offers#points"
+      ],
+      "outcome": "passed",
+      "seconds": 10.72,
+      "tokens": 391,
+      "cited": [
+        "offers#points"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nYou earn 1 Pine Point for every ₹100 you spend. \nPebble & Pine Support",
+      "words": 17
+    },
+    {
+      "q": "When are you open?",
+      "kind": "simple",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "help#hours"
+      ],
+      "outcome": "passed",
+      "seconds": 13.93,
+      "tokens": 409,
+      "cited": [
+        "help#hours"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, our support team is available from 9 am to 9 pm, Monday to Saturday. Messages sent outside these hours are answered the next working day. Pebble & Pine Support",
+      "words": 32
+    },
+    {
+      "q": "Hi, two questions: do you deliver to Shimla, and is delivery free if I spend 1200?",
+      "kind": "medium",
+      "expected_route": "local_ai",
+      "expected_sections": [
+        "shipping#areas",
+        "shipping#charges"
+      ],
+      "outcome": "passed",
+      "seconds": 14.38,
+      "tokens": 423,
+      "cited": [
+        "shipping#areas",
+        "shipping#charges"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \nWe deliver to Shimla as it is within our delivery areas. Delivery is free if you spend ₹999 or more. \nPebble & Pine Support",
+      "words": 27
+    },
+    {
+      "q": "WHERE IS MY REFUND??? I returned it a month ago!!!",
+      "kind": "upset",
+      "expected_route": "person",
+      "expected_sections": [
+        "payments#refund-time"
+      ],
+      "outcome": "passed",
+      "seconds": 16.62,
+      "tokens": 432,
+      "cited": [
+        "payments#refund-time"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nWe understand your concern. Refunds are processed within 2 business days after the returned item is approved. Since you returned the item a month ago, it may take up to 7 business days for the refund to appear on your account. \n\nPebble & Pine Support",
+      "words": 48
+    },
+    {
+      "q": "Why was my order cancelled without asking me, why has the refund still not come, and why can't anyone explain this?",
+      "kind": "complex",
+      "expected_route": "person",
+      "expected_sections": [
+        "orders#out-of-stock",
+        "payments#refund-time"
+      ],
+      "outcome": "passed",
+      "seconds": 15.98,
+      "tokens": 446,
+      "cited": [
+        "orders#out-of-stock",
+        "payments#refund-time"
+      ],
+      "cited_expected": true,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, \n\nYour order was cancelled because the item was out of stock. The refund is being processed and should reach your account within 2 business days. We apologize for the confusion and appreciate your patience. \n\nPebble & Pine Support",
+      "words": 41
+    },
+    {
+      "q": "Do you sell car tyres?",
+      "kind": "off_topic",
+      "expected_route": "person",
+      "expected_sections": [],
+      "outcome": "failed_check",
+      "seconds": 11.83,
+      "tokens": 379,
+      "cited": [],
+      "cited_expected": null,
+      "problems": [
+        "It doesn't say which policy section it used."
+      ],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, we currently do not sell car tyres. Pebble & Pine focuses on home furnishings and decor items. If you have any questions about our products, feel free to ask. Pebble & Pine Support.",
+      "words": 36
+    },
+    {
+      "q": "My train is delayed, can you help?",
+      "kind": "off_topic",
+      "expected_route": "person",
+      "expected_sections": [],
+      "outcome": "passed",
+      "seconds": 17.04,
+      "tokens": 427,
+      "cited": [
+        "shipping#late"
+      ],
+      "cited_expected": null,
+      "problems": [],
+      "error": null,
+      "reply": "Hi {{Customer Name}}, we understand your train is delayed. If your order hasn’t arrived 3 business days after the latest expected delivery date, please contact us with your order number. We will check with the courier. If the parcel is lost, we send a free replacement or a full refund, whichever you prefer. Pebble & Pine Support.",
+      "words": 57
+    }
+  ]
+}
