@@ -808,3 +808,8 @@ Each startup step now logs the peak memory (Linux only), so the next failure sho
 *Basis: a Render build still running after 90 minutes.* That step took ~3 min here, but Render's
 build machine is far slower, and since F10 the app doesn't load that index at startup anyway. The
 old `/draft` page now builds it on first use (slow, and likely over 512 MB on the free plan).
+
+**F14. Not deployed for now; the code stays on GitHub.**
+*Basis: your choice (28 Nov 2026).* Render's free plan kept running out of memory; Google Cloud Run
+needs a billing account, which you won't add; Vercel can't keep the chats between requests; the other
+free hosts give 512 MB or need a card. The Dockerfile and render.yaml stay for later.

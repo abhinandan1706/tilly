@@ -4,8 +4,10 @@ Tilly answers simple customer questions from the store's own policies and hands 
 upset or unclear to a person. The other documents are in [docs/](docs/README.md).
 
 > [!WARNING]
-> **The deployed version on Render runs with the emotion model turned off.**
-> Render's free plan has 512 MB of memory, and the app with the emotion model needs more.
+> **Tilly is not deployed anywhere.** It runs on your own computer (see Run below).
+> **The Docker image runs with the emotion model turned off.** It was set up for Render's free plan
+> (512 MB of memory), and the app with the emotion model needs more. Even with it off, Render's free
+> plan still ran out of memory, so the Render deploy was dropped (28 Nov 2026).
 > The `Dockerfile` sets `EMOTION_MODEL=off`, which saves about 140 MB, so any host built from it
 > runs without the model.
 >

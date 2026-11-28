@@ -581,3 +581,6 @@ Decisions B1 to B3.
   the README. Turn it back on with a plan of 1 GB or more.
 - **F12:** `EMOTION_MODEL=off` now lives in the Dockerfile (render.yaml is read only for Blueprint services); startup logs `startup: <step>, peak memory N MB` on Linux.
 - **F13:** the Docker build only downloads the search model (the /draft index embedding made a Render build run 90+ min).
+- **F14: not deployed.** The user chose to keep it on GitHub only. Open options if this comes back:
+  find what goes over 512 MB on Render (the `startup:` log lines), run locally behind a Cloudflare
+  quick tunnel, or a paid plan. `/agent` and `/dashboard` have no login: add one before any public link.
