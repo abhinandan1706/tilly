@@ -15,6 +15,11 @@ The repo has a `Dockerfile`. Any host that builds one works (Render, Railway, Fl
 4. Chats and drafts are saved in `var/drafts.db`, which is wiped on every redeploy on most hosts.
    To keep them, attach a disk and set `DRAFT_DB` to a path on it, e.g. `/data/drafts.db`.
 
+**On Render:** Dashboard > New > Blueprint > this repo. `render.yaml` sets it up and asks for the
+Gemini key once. It starts on the free plan: that plan sleeps after 15 minutes without visitors (the
+next visit waits about a minute), has no disk (step 4), and its 512 MB of memory is just enough
+(the app uses ~500 MB). For real customers use a paid plan with a disk.
+
 The Amazon mode needs Twitter-derived data that is not in the repo (see `.gitignore`).
 
 To try the image locally: `docker build -t tilly .` then `docker run -p 8000:8000 -e GEMINI_API_KEY tilly`.

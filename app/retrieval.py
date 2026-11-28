@@ -111,7 +111,8 @@ class Retriever:
     @classmethod
     def from_disk(cls) -> "Retriever":
         from .embeddings import Embedder, load_or_embed
-        texts = [r["instruction"] for r in load_jsonl(TRAIN)]
+        with open(TRAIN, encoding="utf-8") as f:   # one row at a time: the full rows would stay in memory
+            texts = [json.loads(line)["instruction"] for line in f if line.strip()]
         embedder = Embedder()
         vectors = load_or_embed(embedder, texts, _cache_key(TRAIN), CACHE_DIR)
         return cls(load_help_docs(), load_or_train(), embedder, vectors, texts)

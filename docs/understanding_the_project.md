@@ -771,3 +771,12 @@ non-commercial licence, and the store mode does not need it (the Amazon mode and
 *Basis: judgement.* Every common host builds a Dockerfile, so no host is chosen for you yet.
 Building the models and embeddings during the build moves the 3-minute first start off the first
 customer. The key stays a host secret, as on this computer.
+
+**F8. Host: Render, from `render.yaml`, starting on the free plan.**
+*Basis: your choice (Render); free plan by judgement, so you can try it at no cost.* The free plan
+sleeps when idle and has no disk, so chats are lost on redeploy; a paid plan with a disk fixes both.
+
+**F9. The AI models hand memory back after each run (ONNX memory arena off), and the training
+texts are read one row at a time.**
+*Basis: measured.* The app used ~900 MB after start, over Render's 512 MB; now ~494 MB. Results are
+unchanged (126 tests pass); only memory reuse changes, which may cost a few milliseconds a reply.

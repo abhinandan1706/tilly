@@ -84,10 +84,9 @@ def for_model(text: str) -> str:
 class EmotionModel:
     def __init__(self, repo: str = EMOTION_REPO):
         os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-        import onnxruntime as ort
         from tokenizers import Tokenizer
 
-        from .embeddings import hub_file
+        from .embeddings import hub_file, lean_session
 
         cfg = json.load(open(hub_file(repo, "config.json"), encoding="utf-8"))
         labels = [cfg["id2label"][str(i)] for i in range(len(cfg["id2label"]))]
@@ -95,8 +94,7 @@ class EmotionModel:
         self.tokenizer = Tokenizer.from_file(hub_file(repo, "tokenizer.json"))
         self.tokenizer.enable_truncation(128)
         self.tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
-        self.session = ort.InferenceSession(hub_file(repo, "onnx/model_quantized.onnx"),
-                                            providers=["CPUExecutionProvider"])
+        self.session = lean_session(hub_file(repo, "onnx/model_quantized.onnx"))
 
     def upset_scores(self, texts: list[str], batch_size: int = 64) -> np.ndarray:
         """(n, 4) sigmoid scores for anger, annoyance, disappointment, disapproval."""

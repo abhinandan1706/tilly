@@ -574,3 +574,6 @@ Decisions B1 to B3.
   databases, `.env`, and the Twitter-derived data (`data/brands/`, `data/twitter_eval*`).
 - **Deploy:** `Dockerfile` (Python 3.12, builds the model caches at build time, listens on `$PORT`).
   `GEMINI_API_KEY` is set as a host secret. `DRAFT_DB` should point at a persistent disk (decision F6, F7).
+- **Render (F8, F9):** `render.yaml` Blueprint, free plan, health check `/health`, `GEMINI_API_KEY`
+  asked for in Render. Memory cut from ~900 MB to ~494 MB (Windows measure) to fit the 512 MB plans;
+  if Render reports out of memory, move to the standard plan (2 GB).

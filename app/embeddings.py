@@ -32,18 +32,27 @@ def hub_file(repo: str, filename: str) -> str:
         return hf_hub_download(repo, filename)
 
 
+def lean_session(path: str):
+    """An ONNX session that hands memory back after each run.
+
+    By default ONNX Runtime keeps its largest working buffer for reuse: embedding the policies in one
+    batch left the app at ~900 MB, over the 512 MB of a small cloud server (measured 28 Nov 2026)."""
+    import onnxruntime as ort
+    opts = ort.SessionOptions()
+    opts.enable_cpu_mem_arena = False
+    return ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
+
+
 class Embedder:
     def __init__(self, repo: str = MODEL_REPO):
         os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-        import onnxruntime as ort
         from tokenizers import Tokenizer
 
         self.repo = repo
         self.tokenizer = Tokenizer.from_file(hub_file(repo, "tokenizer.json"))
         self.tokenizer.enable_truncation(128)
         self.tokenizer.enable_padding()
-        self.session = ort.InferenceSession(hub_file(repo, "onnx/model.onnx"),
-                                            providers=["CPUExecutionProvider"])
+        self.session = lean_session(hub_file(repo, "onnx/model.onnx"))
         self.input_names = {i.name for i in self.session.get_inputs()}
 
     def embed(self, texts: list[str], batch_size: int = 256) -> np.ndarray:
