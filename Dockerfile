@@ -3,8 +3,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-# Download the two models and build the caches now, so the first request isn't a 3-minute wait.
-RUN python -c "from app.retrieval import Retriever; from app.tone import EmotionModel; from app.policies import PolicySearch; r = Retriever.from_disk(); EmotionModel(); PolicySearch.from_disk(r.embedder)"
+# Download the search model now, so startup doesn't. Only what the store chat needs: the /draft page's
+# 24k sample tickets are embedded on its first use (embedding them here took over 90 min on Render).
+RUN python -c "from app.embeddings import Embedder; from app.policies import PolicySearch; PolicySearch.from_disk(Embedder())"
 ENV PORT=8000
 # Fewer memory pools per thread (glibc); keeps the app under 512 MB.
 ENV MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1

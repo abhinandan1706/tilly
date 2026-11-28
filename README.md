@@ -27,8 +27,9 @@ upset or unclear to a person. The other documents are in [docs/](docs/README.md)
 
 The repo has a `Dockerfile`. Any host that builds one works (Render, Railway, Fly.io, Google Cloud Run):
 
-1. Point the host at this repo; it finds the `Dockerfile`. The build downloads the two models and
-   builds the caches (about 5 minutes), so the app starts in seconds.
+1. Point the host at this repo; it finds the `Dockerfile`. The build downloads the search model
+   (a few minutes). The old `/draft` page builds its index on first use, which takes several minutes
+   and more memory than the free plan has; the store chat (`/chat`, `/agent`) doesn't use it.
 2. Set the secret `GEMINI_API_KEY` in the host's settings (never in a file). Without it the AI
    replies are off and every message goes to an agent.
 3. The host sets `PORT`; the app listens on it. Pages: `/chat`, `/agent`, `/dashboard`.

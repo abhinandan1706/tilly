@@ -580,3 +580,4 @@ Decisions B1 to B3.
 - **Emotion model off on Render (F11):** `EMOTION_MODEL=off` in `render.yaml`, explained at the top of
   the README. Turn it back on with a plan of 1 GB or more.
 - **F12:** `EMOTION_MODEL=off` now lives in the Dockerfile (render.yaml is read only for Blueprint services); startup logs `startup: <step>, peak memory N MB` on Linux.
+- **F13:** the Docker build only downloads the search model (the /draft index embedding made a Render build run 90+ min).

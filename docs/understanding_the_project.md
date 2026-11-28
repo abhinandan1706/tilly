@@ -803,3 +803,8 @@ messages over the 0.70 limit; the three are written up in the README warning.
 *Basis: Render still ran out of memory after F11.* `render.yaml` is only read when the service is
 made as a Blueprint, so the setting may never have reached Render; the Dockerfile is always used.
 Each startup step now logs the peak memory (Linux only), so the next failure shows where it happens.
+
+**F13. The Docker build only downloads the search model; it no longer embeds the 24k `/draft` tickets.**
+*Basis: a Render build still running after 90 minutes.* That step took ~3 min here, but Render's
+build machine is far slower, and since F10 the app doesn't load that index at startup anyway. The
+old `/draft` page now builds it on first use (slow, and likely over 512 MB on the free plan).
