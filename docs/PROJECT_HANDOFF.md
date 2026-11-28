@@ -577,3 +577,5 @@ Decisions B1 to B3.
 - **Render (F8, F9):** `render.yaml` Blueprint, free plan, health check `/health`, `GEMINI_API_KEY`
   asked for in Render. Memory cut from ~900 MB to ~494 MB (Windows measure) to fit the 512 MB plans;
   if Render reports out of memory, move to the standard plan (2 GB). F10: /draft index lazy, ~445 MB.
+- **Emotion model off on Render (F11):** `EMOTION_MODEL=off` in `render.yaml`, explained at the top of
+  the README. Turn it back on with a plan of 1 GB or more.

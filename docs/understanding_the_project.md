@@ -788,3 +788,13 @@ that index (24k sample tickets, their vectors, the classifier); `/health` no lon
 A cloud server reports the whole machine's CPU cores, and each AI thread keeps its own memory.
 On this computer the app now uses ~445 MB, down from ~900 MB. The floor is the code libraries
 (~190 MB, scikit-learn alone ~100 MB, needed by the policy search) plus the two AI models (~270 MB).
+
+**F11. On Render the emotion model is off (`EMOTION_MODEL=off` in `render.yaml`); upset customers
+are spotted by frustration cues only. Said plainly at the top of the README.**
+*Basis: your choice (over the paid plan), after F10 still did not fit 512 MB.* Saves ~140 MB.
+Measured on the 300 labelled tweets (reports/tone_eval.json, test half): cues alone catch 69% of
+upset messages against 80% with the model, and flag 2.2% of calm messages against 9.2%. Locally the
+model stays on (the switch is unset).
+Store test questions (80): with it off, 3 more upset customers reach the AI instead of a person
+(10 such mistakes against 7), because the model's feeling score (weight 0.30) is what lifts upset
+messages over the 0.70 limit; the three are written up in the README warning.

@@ -56,8 +56,8 @@ async def lifespan(app: FastAPI):
         app.state.store = Store(DB_PATH)
     if not hasattr(app.state, "completion"):
         app.state.completion = None  # None = real LiteLLM if configured, else template
-    if getattr(app.state, "tone_model", None) is None:
-        app.state.tone_model = EmotionModel()
+    if getattr(app.state, "tone_model", None) is None and os.environ.get("EMOTION_MODEL") != "off":
+        app.state.tone_model = EmotionModel()   # off: frustration cues only, saves ~140 MB (README)
     if getattr(app.state, "brands", None) is None:
         app.state.brands = {}  # brand key -> (BrandIndex, EscalationModel) | None, loaded lazily
     # Pebble & Pine policy assistant (app/shop_api.py)

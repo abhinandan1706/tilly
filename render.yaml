@@ -8,5 +8,9 @@ services:
     plan: free
     healthCheckPath: /health
     envVars:
+      # Off to fit the free plan's 512 MB: upset customers are spotted by frustration cues only.
+      # Delete these two lines on a paid plan to turn it back on (see README).
+      - key: EMOTION_MODEL
+        value: "off"
       - key: GEMINI_API_KEY
         sync: false   # Render asks for the value once; it is never stored in this repo

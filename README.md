@@ -3,6 +3,25 @@
 Tilly answers simple customer questions from the store's own policies and hands everything risky,
 upset or unclear to a person. The other documents are in [docs/](docs/README.md).
 
+> [!WARNING]
+> **The deployed version on Render runs with the emotion model turned off.**
+> Render's free plan has 512 MB of memory, and the app with the emotion model needs more.
+> `render.yaml` sets `EMOTION_MODEL=off`, which saves about 140 MB.
+>
+> **What changes:** the emotion model reads how upset a customer sounds and adds up to 0.30 to
+> the message's complexity score, which pushes upset customers to a person. Without it, only
+> frustration cues in their words count (demands like "fix this now", "this is the second time",
+> "still waiting", "never arrived", "worst service", threats to leave), so **more upset customers
+> get an AI reply instead of a person.**
+>
+> Measured on the store's 80 test questions: **3 more upset customers reach the AI (10 instead of 7)**,
+> for example *"This is the third time I'm writing. My order is 2 weeks late and nobody replies."*
+> On 300 real support tweets, the cues alone spot **69%** of upset messages against **80%** with the model.
+>
+> **To turn it back on:** use a plan with at least 1 GB of memory and delete the `EMOTION_MODEL`
+> lines from `render.yaml` (or set it to anything but `off`). Running the app on your own computer
+> keeps the model on.
+
 ## Deploy
 
 The repo has a `Dockerfile`. Any host that builds one works (Render, Railway, Fly.io, Google Cloud Run):
@@ -17,8 +36,8 @@ The repo has a `Dockerfile`. Any host that builds one works (Render, Railway, Fl
 
 **On Render:** Dashboard > New > Blueprint > this repo. `render.yaml` sets it up and asks for the
 Gemini key once. It starts on the free plan: that plan sleeps after 15 minutes without visitors (the
-next visit waits about a minute), has no disk (step 4), and its 512 MB of memory is just enough
-(the app uses ~450 MB). For real customers use a paid plan with a disk.
+next visit waits about a minute), has no disk (step 4), and its 512 MB of memory only fits with the
+emotion model off (see the warning at the top). For real customers use a paid plan with a disk.
 
 The Amazon mode needs Twitter-derived data that is not in the repo (see `.gitignore`).
 
