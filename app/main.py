@@ -48,8 +48,18 @@ from .tone import get_tone as tone_of
 DB_PATH = os.environ.get("DRAFT_DB", str(ROOT / "var" / "drafts.db"))
 
 
+def startup_note(step: str) -> None:
+    """One log line per startup step with the peak memory so far, so a host's log shows where it runs out."""
+    try:
+        import resource   # Linux and macOS only
+    except ImportError:
+        return
+    print(f"startup: {step}, peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MB", flush=True)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    startup_note(f"code loaded, emotion model {os.environ.get('EMOTION_MODEL', 'on')}")
     # Tests pre-set these on app.state; only load from disk when missing.
     # The /draft help-doc index (app.state.retriever) loads on first use: see get_retriever.
     if getattr(app.state, "store", None) is None:
@@ -58,14 +68,17 @@ async def lifespan(app: FastAPI):
         app.state.completion = None  # None = real LiteLLM if configured, else template
     if getattr(app.state, "tone_model", None) is None and os.environ.get("EMOTION_MODEL") != "off":
         app.state.tone_model = EmotionModel()   # off: frustration cues only, saves ~140 MB (README)
+        startup_note("emotion model loaded")
     if getattr(app.state, "brands", None) is None:
         app.state.brands = {}  # brand key -> (BrandIndex, EscalationModel) | None, loaded lazily
     # Pebble & Pine policy assistant (app/shop_api.py)
     if getattr(app.state, "policies", None) is None:
         r = getattr(app.state, "retriever", None)
         app.state.policies = PolicySearch.from_disk(r.embedder if r is not None else Embedder())
+        startup_note("policy search loaded")
     if getattr(app.state, "ai", None) is None:
         app.state.ai = build_ai()  # local AI, cloud AI, or both in turn: see app/ai.py
+    startup_note("ready")
     yield
 
 

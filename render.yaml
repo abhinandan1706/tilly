@@ -3,14 +3,10 @@ services:
   - type: web
     name: tilly
     runtime: docker
-    # The app needs ~450 MB of memory; free and starter give 512 MB, which is tight.
+    # With the emotion model off (Dockerfile) the app needs ~310 MB; free and starter give 512 MB.
     # If Render's log says "out of memory", switch to standard (2 GB).
     plan: free
     healthCheckPath: /health
     envVars:
-      # Off to fit the free plan's 512 MB: upset customers are spotted by frustration cues only.
-      # Delete these two lines on a paid plan to turn it back on (see README).
-      - key: EMOTION_MODEL
-        value: "off"
       - key: GEMINI_API_KEY
         sync: false   # Render asks for the value once; it is never stored in this repo

@@ -6,7 +6,8 @@ upset or unclear to a person. The other documents are in [docs/](docs/README.md)
 > [!WARNING]
 > **The deployed version on Render runs with the emotion model turned off.**
 > Render's free plan has 512 MB of memory, and the app with the emotion model needs more.
-> `render.yaml` sets `EMOTION_MODEL=off`, which saves about 140 MB.
+> The `Dockerfile` sets `EMOTION_MODEL=off`, which saves about 140 MB, so any host built from it
+> runs without the model.
 >
 > **What changes:** the emotion model reads how upset a customer sounds and adds up to 0.30 to
 > the message's complexity score, which pushes upset customers to a person. Without it, only
@@ -18,9 +19,9 @@ upset or unclear to a person. The other documents are in [docs/](docs/README.md)
 > for example *"This is the third time I'm writing. My order is 2 weeks late and nobody replies."*
 > On 300 real support tweets, the cues alone spot **69%** of upset messages against **80%** with the model.
 >
-> **To turn it back on:** use a plan with at least 1 GB of memory and delete the `EMOTION_MODEL`
-> lines from `render.yaml` (or set it to anything but `off`). Running the app on your own computer
-> keeps the model on.
+> **To turn it back on:** use a plan with at least 1 GB of memory and add the setting
+> `EMOTION_MODEL` = `on` in the host's environment settings (on Render: the service's Environment
+> tab). Running the app on your own computer without Docker keeps the model on.
 
 ## Deploy
 

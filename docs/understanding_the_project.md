@@ -798,3 +798,8 @@ model stays on (the switch is unset).
 Store test questions (80): with it off, 3 more upset customers reach the AI instead of a person
 (10 such mistakes against 7), because the model's feeling score (weight 0.30) is what lifts upset
 messages over the 0.70 limit; the three are written up in the README warning.
+
+**F12. `EMOTION_MODEL=off` moved from `render.yaml` into the `Dockerfile`; startup logs its memory.**
+*Basis: Render still ran out of memory after F11.* `render.yaml` is only read when the service is
+made as a Blueprint, so the setting may never have reached Render; the Dockerfile is always used.
+Each startup step now logs the peak memory (Linux only), so the next failure shows where it happens.
